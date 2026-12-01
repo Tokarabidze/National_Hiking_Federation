@@ -1,38 +1,101 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ka">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>National_Hiking_Federation</title>
 
-  <style>
-    body {
-      margin: 0;
-    }
+    <meta charset="UTF-8">
 
-    main {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-    }
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    .logo {
-      display: block;
-      width: clamp(140px, 30vw, 600px);
-      max-width: 90vw;
-      max-height: 85vh;
-      height: auto;
-      object-fit: contain;
-    }
-  </style>
+    <title>National Hiking Federation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+
 </head>
+
 <body>
-  <main>
-    <img
-      class="logo"
-      src="NHF.png"
-      alt="მოლაშქრეთა ეროვნული ფედერაციის ლოგო"
-    >
-  </main>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <!-- LOGO -->
+
+            <a href="index.html" class="header-logo">
+                <img src="images/logo.png" alt="NHF Logo">
+            </a>
+
+            <!-- NAVIGATION -->
+
+            <nav class="header-nav">
+
+                <a href="#">ფედერაცია</a>
+                <a href="#">ბილიკები</a>
+                <a href="#">კლუბები</a>
+                <a href="#">ღონისძიებები</a>
+
+            </nav>
+
+            <!-- HEADER ACTIONS -->
+
+            <div class="header-actions">
+
+                <button class="language-button">
+                    🌐 KA
+                </button>
+
+                <button class="login-button">
+                    შესვლა
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- HERO VIDEO -->
+
+        <section class="hero">
+
+            <video
+                class="hero-video"
+                autoplay
+                muted
+                loop
+                playsinline>
+
+                <source src="videos/hero.mp4"
+                        type="video/mp4">
+
+            </video>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/main.js"></script>
+
 </body>
+
 </html>
