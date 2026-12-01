@@ -1,0 +1,164 @@
+/* =========================
+   FONTS
+========================= */
+
+@import url("https://cdn.web-fonts.ge/fonts/alk-sanet/css/alk-sanet.min.css");
+
+
+/* =========================
+   GLOBAL VARIABLES
+========================= */
+
+:root {
+
+    --primary-color: #163b2d;
+    --secondary-color: #347a50;
+    --accent-color: #8fcf75;
+
+    --background-color: #ffffff;
+    --text-color: #222222;
+    --border-color: #e5e5e5;
+
+    --max-width: 1200px;
+
+    --font-family: "ALK Sanet", Calibri, Arial, sans-serif;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+/* =========================
+   HTML AND BODY
+========================= */
+
+html {
+
+    width: 100%;
+    height: 100%;
+
+    background-color: var(--background-color);
+
+}
+
+body {
+
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: var(--font-family);
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+
+/* =========================
+   GLOBAL ELEMENTS
+========================= */
+
+a {
+
+    text-decoration: none;
+    color: inherit;
+
+}
+
+button,
+input,
+select,
+textarea {
+
+    font-family: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+img {
+
+    max-width: 100%;
+    display: block;
+
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    background-color: var(--background-color);
+
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+
+    position: relative;
+
+    flex: 1;
+    width: 100%;
+
+    min-height: 0;
+    overflow: hidden;
+
+    background-color: var(--background-color);
+
+}
+
+
+/* =========================
+   HERO VIDEO
+========================= */
+
+.hero-video {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+}

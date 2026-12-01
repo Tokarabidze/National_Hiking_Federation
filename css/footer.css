@@ -1,0 +1,19 @@
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    width: 100%;
+    min-height: 60px;
+
+    flex-shrink: 0;
+
+    background-color: #ffffff;
+    color: var(--text-color);
+
+    border-top: 1px solid var(--border-color);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

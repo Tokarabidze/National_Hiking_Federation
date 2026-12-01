@@ -1,0 +1,9 @@
+# Large video files
+videos/hero.mp4
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Editor files
+.vscode/

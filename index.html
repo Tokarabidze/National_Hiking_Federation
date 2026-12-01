@@ -24,36 +24,180 @@
 
         <div class="header-container">
 
-            <!-- LOGO -->
+            <!-- 1. LOGO -->
 
             <a href="index.html" class="header-logo">
+
                 <img src="images/logo.png" alt="NHF Logo">
+
             </a>
 
-            <!-- NAVIGATION -->
 
-            <nav class="header-nav">
+            <!-- 2. SEARCH -->
 
-                <a href="#">ფედერაცია</a>
-                <a href="#">ბილიკები</a>
-                <a href="#">კლუბები</a>
-                <a href="#">ღონისძიებები</a>
+            <div class="header-search">
+
+                <form class="search-form" id="searchForm"
+                      role="search">
+
+                    <button class="search-button"
+                            type="submit"
+                            aria-label="Search"
+                            data-i18n-aria="search">
+
+                        <svg width="20"
+                             height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
+
+                            <circle cx="10.5"
+                                    cy="10.5"
+                                    r="6.5"/>
+
+                            <path d="M16 16L21 21"/>
+
+                        </svg>
+
+                    </button>
+
+                    <input type="search"
+                           id="searchInput"
+                           placeholder="ძებნა..."
+                           aria-label="ძებნა"
+                           data-i18n-placeholder="search"
+                           data-i18n-aria="search"
+                           autocomplete="off">
+
+                </form>
+
+                <div class="search-results"
+                     id="searchResults"
+                     aria-live="polite"
+                     hidden>
+
+                </div>
+
+            </div>
+
+
+            <!-- 3. NAVIGATION -->
+
+            <nav class="header-nav" id="headerNav">
+
+                <a href="#" data-i18n="federation">
+                    ფედერაცია
+                </a>
+
+                <a href="#" data-i18n="trails">
+                    ბილიკები
+                </a>
+
+                <a href="#" data-i18n="clubs">
+                    კლუბები
+                </a>
+
+                <a href="#" data-i18n="events">
+                    ღონისძიებები
+                </a>
 
             </nav>
 
-            <!-- HEADER ACTIONS -->
 
-            <div class="header-actions">
+            <!-- 4. LANGUAGE -->
 
-                <button class="language-button">
-                    🌐 KA
+            <div class="language-selector">
+
+                <button class="language-button"
+                        id="languageButton"
+                        type="button"
+                        aria-label="Language"
+                        aria-expanded="false"
+                        aria-controls="languageMenu">
+
+                    <svg width="20"
+                         height="20"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="10"/>
+
+                        <ellipse cx="12"
+                                 cy="12"
+                                 rx="4"
+                                 ry="10"/>
+
+                        <path d="M2 12h20"/>
+
+                    </svg>
+
+                    <span id="currentLanguage">KA</span>
+
+                    <span class="language-arrow">▾</span>
+
                 </button>
 
-                <button class="login-button">
-                    შესვლა
-                </button>
+                <div class="language-menu"
+                     id="languageMenu">
+
+                    <button type="button" data-lang="ka">
+                        ქართული
+                    </button>
+
+                    <button type="button" data-lang="en">
+                        English
+                    </button>
+
+                    <button type="button" data-lang="ru">
+                        Русский
+                    </button>
+
+                </div>
 
             </div>
+
+
+            <!-- 5. LOGIN -->
+
+            <button class="login-button"
+                    type="button"
+                    data-i18n="login">
+
+                შესვლა
+
+            </button>
+
+
+            <!-- MOBILE MENU -->
+
+            <button class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    type="button"
+                    aria-label="Menu"
+                    aria-expanded="false"
+                    aria-controls="headerNav">
+
+                <svg width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <path d="M3 6h18"/>
+                    <path d="M3 12h18"/>
+                    <path d="M3 18h18"/>
+
+                </svg>
+
+            </button>
 
         </div>
 
@@ -64,16 +208,13 @@
 
     <main>
 
-        <!-- HERO VIDEO -->
-
         <section class="hero">
 
-            <video
-                class="hero-video"
-                autoplay
-                muted
-                loop
-                playsinline>
+            <video class="hero-video"
+                   autoplay
+                   muted
+                   loop
+                   playsinline>
 
                 <source src="videos/hero.mp4"
                         type="video/mp4">
@@ -94,6 +235,7 @@
 
     <!-- JAVASCRIPT -->
 
+    <script src="js/translations.js"></script>
     <script src="js/main.js"></script>
 
 </body>
