@@ -4,8 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>National_Hiking_Federation</title>
+
+  <style>
+    body {
+      margin: 0;
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo {
+      display: block;
+      width: clamp(140px, 30vw, 600px);
+      max-width: 90vw;
+      max-height: 85vh;
+      height: auto;
+      object-fit: contain;
+    }
+  </style>
 </head>
 <body>
-  <img src="NHF.png" alt="მოლაშქრეთა ეროვნული ფედერაციის ლოგო" width="240">
+  <main>
+    <img
+      class="logo"
+      src="NHF.png"
+      alt="მოლაშქრეთა ეროვნული ფედერაციის ლოგო"
+    >
+  </main>
 </body>
 </html>
