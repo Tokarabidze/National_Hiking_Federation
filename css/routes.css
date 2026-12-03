@@ -1,0 +1,796 @@
+/* =============================
+   ROUTE SELECTOR VARIABLES
+============================== */
+
+.route-selector {
+
+    /* GRID PROPORTIONS */
+
+    --route-left-width: 38fr;
+    --route-right-width: 62fr;
+
+    --route-map-width: 52fr;
+    --route-info-width: 48fr;
+
+
+    /* DIMENSIONS */
+
+    --route-min-height: 650px;
+
+    --route-image-height:
+        clamp(280px, 29vw, 580px);
+
+    --route-bottom-height:
+        clamp(170px, 15vw, 300px);
+
+
+    /* TYPOGRAPHY */
+
+    --route-heading-size:
+        clamp(50px, 7.5vw, 145px);
+
+    --route-title-size:
+        clamp(24px, 4vw, 75px);
+
+    --route-description-size:
+        clamp(13px, 1vw, 19px);
+
+    --route-option-size:
+        clamp(14px, 1.1vw, 21px);
+
+    --route-number-size:
+        clamp(25px, 2.8vw, 54px);
+
+
+    /* SPACING */
+
+    --route-padding:
+        clamp(20px, 3vw, 60px);
+
+    --route-border: #393c35;
+
+}
+
+
+/* =============================
+   MAIN ROUTE GRID
+============================== */
+
+.route-selector {
+
+    width: 100%;
+
+    min-height: var(--route-min-height);
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, var(--route-left-width))
+        minmax(0, var(--route-right-width));
+
+    background-color: var(--color-dark);
+
+    color: var(--color-background);
+
+    font-family: var(--font-georgian);
+
+}
+
+
+/* =============================
+   LEFT PANEL
+============================== */
+
+.route-left {
+
+    min-width: 0;
+
+    padding: var(--route-padding);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 35px;
+
+    border-right: 1px solid var(--route-border);
+
+}
+
+
+/* =============================
+   INTRODUCTION
+============================== */
+
+.route-introduction {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+.route-eyebrow {
+
+    font-family: var(--font-english);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: var(--color-accent);
+
+}
+
+
+/* =============================
+   LARGE HEADING
+============================== */
+
+.route-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-english);
+
+    font-size: var(--route-heading-size);
+
+    font-weight: 900;
+
+    letter-spacing: -0.035em;
+
+    line-height: 0.9;
+
+}
+
+
+.route-heading span {
+
+    display: block;
+
+}
+
+
+/* =============================
+   DESCRIPTION
+============================== */
+
+.route-description {
+
+    max-width: 300px;
+
+    font-size: var(--route-description-size);
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: #c5c4bb;
+
+}
+
+
+/* =============================
+   ROUTE OPTIONS
+============================== */
+
+.route-options {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.route-option {
+
+    width: 100%;
+
+    min-height: 65px;
+
+    padding: 14px 0;
+
+    display: grid;
+
+    grid-template-columns:
+
+        35px
+        minmax(0, 1fr)
+        25px;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border: none;
+
+    border-top: 1px solid var(--route-border);
+
+    background-color: transparent;
+
+    color: var(--color-background);
+
+    font-family: var(--font-georgian);
+
+    text-align: left;
+
+    transition:
+        color var(--transition-speed),
+        padding var(--transition-speed);
+
+}
+
+
+.route-option:last-child {
+
+    border-bottom: 1px solid var(--route-border);
+
+}
+
+
+.route-option-number {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    opacity: 0.6;
+
+}
+
+
+.route-option-name {
+
+    font-size: var(--route-option-size);
+
+    font-weight: 700;
+
+}
+
+
+.route-option-arrow {
+
+    font-size: 22px;
+
+    text-align: right;
+
+    opacity: 0;
+
+}
+
+
+.route-option.active,
+.route-option:hover {
+
+    color: var(--color-accent);
+
+}
+
+
+.route-option.active .route-option-arrow,
+.route-option:hover .route-option-arrow {
+
+    opacity: 1;
+
+}
+
+
+/* =============================
+   RIGHT PANEL
+============================== */
+
+.route-right {
+
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-rows:
+
+        minmax(var(--route-image-height), 1fr)
+
+        var(--route-bottom-height);
+
+    transition: opacity 0.2s ease;
+
+}
+
+
+.route-right.is-changing {
+
+    opacity: 0;
+
+}
+
+
+/* =============================
+   IMAGE AREA
+============================== */
+
+.route-image-area {
+
+    position: relative;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+    background-color: #343c32;
+
+}
+
+
+.route-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+}
+
+
+/* =============================
+   IMAGE OVERLAY
+============================== */
+
+.route-image-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+        to top,
+
+        rgba(0, 0, 0, 0.75),
+
+        rgba(0, 0, 0, 0.05) 65%
+
+    );
+
+}
+
+
+/* =============================
+   IMAGE TEXT
+============================== */
+
+.route-image-content {
+
+    position: absolute;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    padding: clamp(20px, 2.5vw, 50px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.route-image-category {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--color-accent);
+
+}
+
+
+.route-image-content h3 {
+
+    font-size: var(--route-title-size);
+
+    font-weight: 900;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.025em;
+
+    color: var(--color-background);
+
+}
+
+
+/* =============================
+   BOTTOM GRID
+============================== */
+
+.route-bottom {
+
+    width: 100%;
+
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, var(--route-map-width))
+
+        minmax(0, var(--route-info-width));
+
+    border-top: 1px solid var(--route-border);
+
+}
+
+
+/* =============================
+   TOPOGRAPHIC MAP
+============================== */
+
+.route-map {
+
+    position: relative;
+
+    min-width: 0;
+
+    min-height: 0;
+
+    overflow: hidden;
+
+    border-right: 1px solid var(--route-border);
+
+    background-color: var(--color-dark);
+
+}
+
+
+.route-map svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+}
+
+
+#contourLines {
+
+    fill: none;
+
+    stroke: #a3aa95;
+
+    stroke-width: 0.8;
+
+    opacity: 0.16;
+
+}
+
+
+.map-label {
+
+    position: absolute;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #bdbeb5;
+
+}
+
+
+.map-start {
+
+    bottom: 12px;
+
+    left: 15px;
+
+}
+
+
+.map-finish {
+
+    top: 12px;
+
+    right: 15px;
+
+}
+
+
+/* =============================
+   ROUTE INFORMATION
+============================== */
+
+.route-information {
+
+    min-width: 0;
+
+    padding: clamp(15px, 2vw, 40px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+
+/* =============================
+   STATISTICS
+============================== */
+
+.route-statistics {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+
+.route-statistic {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.route-statistic > span {
+
+    font-size: 12px;
+
+    color: #bdbeb5;
+
+}
+
+
+.route-statistic strong {
+
+    font-size: var(--route-number-size);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* =============================
+   DETAILS BUTTON
+============================== */
+
+.route-details-button {
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    font-size: 15px;
+
+    gap: 10px;
+
+    border-color: var(--color-accent);
+
+}
+
+
+.route-details-button:hover {
+
+    color: var(--color-accent);
+
+    background-color: transparent;
+
+}
+
+
+/* =============================
+   TABLET
+============================== */
+
+@media (max-width: 1100px) {
+
+    .route-selector {
+
+        --route-min-height: 540px;
+
+        --route-heading-size:
+            clamp(45px, 7vw, 85px);
+
+        --route-padding: 25px;
+
+        --route-bottom-height: 180px;
+
+    }
+
+    .route-option {
+
+        min-height: 55px;
+
+    }
+
+    .route-information {
+
+        gap: 15px;
+
+    }
+
+}
+
+
+/* =============================
+   SMALL TABLET
+============================== */
+
+@media (max-width: 800px) {
+
+    .route-selector {
+
+        --route-heading-size:
+            clamp(45px, 10vw, 85px);
+
+        --route-image-height: 360px;
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .route-left {
+
+        border-right: none;
+
+        gap: 30px;
+
+    }
+
+    .route-heading {
+
+        display: block;
+
+    }
+
+    .route-heading span {
+
+        display: inline-block;
+
+    }
+
+    .route-right {
+
+        grid-template-rows:
+
+            var(--route-image-height)
+
+            auto;
+
+    }
+
+    .route-bottom {
+
+        min-height: 180px;
+
+    }
+
+}
+
+
+/* =============================
+   MOBILE
+============================== */
+
+@media (max-width: 500px) {
+
+    .route-selector {
+
+        --route-padding: 20px;
+
+        --route-image-height: 280px;
+
+        --route-title-size: 30px;
+
+        --route-number-size: 32px;
+
+    }
+
+    .route-heading {
+
+        font-size: clamp(38px, 11vw, 55px);
+
+    }
+
+    .route-bottom {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .route-map {
+
+        height: 190px;
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--route-border);
+
+    }
+
+    .route-information {
+
+        padding: 20px;
+
+    }
+
+    .route-image-content {
+
+        padding: 20px;
+
+    }
+
+    .route-option {
+
+        min-height: 52px;
+
+    }
+
+}
+
+
+/* =============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .route-right {
+
+        transition: none;
+
+    }
+
+}

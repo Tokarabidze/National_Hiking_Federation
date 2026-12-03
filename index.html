@@ -10,233 +10,1244 @@
 
     <title>National Hiking Federation</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/routes.css">
+<link rel="stylesheet" href="css/featured.css">
+<link rel="stylesheet" href="css/banner.css">
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/effects.css">
 
 </head>
 
-<body>
+<body id="page-top">
 
-    <!-- HEADER -->
+    <!-- =============================
+         HEADER
+    ============================== -->
 
-    <header class="header">
+    <header class="site-header">
 
-        <div class="header-container">
+        <a href="index.html" class="brand">
 
-            <!-- 1. LOGO -->
+            <img src="images/logo.png"
+                 alt="National Hiking Federation"
+                 class="brand-logo">
 
-            <a href="index.html" class="header-logo">
+            <div class="brand-text">
 
-                <img src="images/logo.png" alt="NHF Logo">
+                <span class="brand-ka">
+                    მოლაშქრეთა ეროვნული ფედერაცია
+                </span>
 
+                <span class="brand-en">
+                    NATIONAL HIKING FEDERATION
+                </span>
+
+            </div>
+
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="#about">ფედერაცია</a>
+
+            <a href="trails.html">ბილიკები</a>
+
+            <a href="clubs.html">კლუბები</a>
+
+            <a href="education.html">განათლება</a>
+
+            <a href="events.html">ღონისძიებები</a>
+
+            <a href="membership.html"
+               class="mobile-membership">
+                გაწევრიანდი
             </a>
 
+        </nav>
 
-            <!-- 2. SEARCH -->
+        <a href="membership.html"
+           class="button membership-button">
 
-            <div class="header-search">
+            გაწევრიანდი
 
-                <form class="search-form" id="searchForm"
-                      role="search">
+            <span>↗</span>
 
-                    <button class="search-button"
-                            type="submit"
-                            aria-label="Search"
-                            data-i18n-aria="search">
+        </a>
 
-                        <svg width="20"
-                             height="20"
-                             viewBox="0 0 24 24"
-                             fill="none"
-                             stroke="currentColor"
-                             stroke-width="1.8"
-                             aria-hidden="true">
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="მენიუს გახსნა"
+                aria-controls="navigation"
+                aria-expanded="false">
 
-                            <circle cx="10.5"
-                                    cy="10.5"
-                                    r="6.5"/>
+            <span></span>
+            <span></span>
 
-                            <path d="M16 16L21 21"/>
-
-                        </svg>
-
-                    </button>
-
-                    <input type="search"
-                           id="searchInput"
-                           placeholder="ძებნა..."
-                           aria-label="ძებნა"
-                           data-i18n-placeholder="search"
-                           data-i18n-aria="search"
-                           autocomplete="off">
-
-                </form>
-
-                <div class="search-results"
-                     id="searchResults"
-                     aria-live="polite"
-                     hidden>
-
-                </div>
-
-            </div>
-
-
-            <!-- 3. NAVIGATION -->
-
-            <nav class="header-nav" id="headerNav">
-
-                <a href="#" data-i18n="federation">
-                    ფედერაცია
-                </a>
-
-                <a href="#" data-i18n="trails">
-                    ბილიკები
-                </a>
-
-                <a href="#" data-i18n="clubs">
-                    კლუბები
-                </a>
-
-                <a href="#" data-i18n="events">
-                    ღონისძიებები
-                </a>
-
-            </nav>
-
-
-            <!-- 4. LANGUAGE -->
-
-            <div class="language-selector">
-
-                <button class="language-button"
-                        id="languageButton"
-                        type="button"
-                        aria-label="Language"
-                        aria-expanded="false"
-                        aria-controls="languageMenu">
-
-                    <svg width="20"
-                         height="20"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7"
-                         aria-hidden="true">
-
-                        <circle cx="12" cy="12" r="10"/>
-
-                        <ellipse cx="12"
-                                 cy="12"
-                                 rx="4"
-                                 ry="10"/>
-
-                        <path d="M2 12h20"/>
-
-                    </svg>
-
-                    <span id="currentLanguage">KA</span>
-
-                    <span class="language-arrow">▾</span>
-
-                </button>
-
-                <div class="language-menu"
-                     id="languageMenu">
-
-                    <button type="button" data-lang="ka">
-                        ქართული
-                    </button>
-
-                    <button type="button" data-lang="en">
-                        English
-                    </button>
-
-                    <button type="button" data-lang="ru">
-                        Русский
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- 5. LOGIN -->
-
-            <button class="login-button"
-                    type="button"
-                    data-i18n="login">
-
-                შესვლა
-
-            </button>
-
-
-            <!-- MOBILE MENU -->
-
-            <button class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    type="button"
-                    aria-label="Menu"
-                    aria-expanded="false"
-                    aria-controls="headerNav">
-
-                <svg width="24"
-                     height="24"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     aria-hidden="true">
-
-                    <path d="M3 6h18"/>
-                    <path d="M3 12h18"/>
-                    <path d="M3 18h18"/>
-
-                </svg>
-
-            </button>
-
-        </div>
+        </button>
 
     </header>
 
 
-    <!-- MAIN CONTENT -->
-
     <main>
 
-        <section class="hero">
 
-            <video class="hero-video"
-                   autoplay
-                   muted
-                   loop
-                   playsinline>
+        <!-- =============================
+             HERO
+        ============================== -->
 
-                <source src="videos/hero.mp4"
-                        type="video/mp4">
+        <section class="hero" id="hero">
 
-            </video>
+            <div class="hero-side">
+
+                <span class="hero-side-text">
+
+                    NATIONAL HIKING FEDERATION
+
+                </span>
+
+                <a href="#about"
+                   class="hero-scroll"
+                   aria-label="ქვემოთ გადასვლა">
+
+                    ↓
+
+                </a>
+
+            </div>
+
+            <div class="hero-main">
+
+                <video class="hero-video"
+                       id="heroVideo"
+                       autoplay
+                       muted
+                       loop
+                       playsinline
+                       preload="metadata">
+
+                    <source src="videos/hero.mp4"
+                            type="video/mp4">
+
+                </video>
+
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content">
+
+                    <p class="hero-eyebrow">
+
+                        EXPLORE GEORGIA
+
+                    </p>
+
+                    <h1 class="hero-title">
+
+                        <span>აღმოაჩინე</span>
+
+                        <span class="accent-text">
+
+                            საქართველო.
+
+                        </span>
+
+                    </h1>
+
+                    <p class="hero-description">
+
+                        ბუნება. ადამიანები. თავგადასავალი.
+
+                    </p>
+
+                    <a href="trails.html"
+                       class="button hero-button">
+
+                        აღმოაჩინე ბილიკები
+
+                        <span>↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
 
         </section>
+
+
+        <!-- =============================
+             FEDERATION
+        ============================== -->
+
+        <section class="federation-section"
+                 id="about">
+
+            <div class="federation-motto">
+
+                <h2 lang="en">
+
+                    <span>HIKE.</span>
+
+                    <span class="motto-accent">
+                        EXPLORE.
+                    </span>
+
+                    <span>PROTECT.</span>
+
+                </h2>
+
+            </div>
+
+            <div class="federation-grid">
+
+                <div class="federation-heading">
+
+                    <h3>
+
+                        <span>მთები</span>
+
+                        <span>გვაერთიანებს.</span>
+
+                        <span class="accent-text">
+                            ბუნება ჩვენი
+                        </span>
+
+                        <span class="accent-text">
+                            პასუხისმგებლობაა.
+                        </span>
+
+                    </h3>
+
+                </div>
+
+                <div class="federation-emblem">
+
+                    <img src="images/logo.png"
+                         alt="მოლაშქრეთა ეროვნული ფედერაციის ლოგო"
+                         loading="lazy">
+
+                </div>
+
+                <div class="federation-description">
+
+                    <p>
+
+                        ჩვენ ვავითარებთ სალაშქრო
+                        კულტურას საქართველოში,
+                        ვაერთიანებთ მოლაშქრეებსა
+                        და კლუბებს, ხელს ვუწყობთ
+                        უსაფრთხო ლაშქრობას,
+                        ბილიკების განვითარებასა
+                        და ბუნების დაცვას.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================
+             ROUTE SELECTOR
+        ============================== -->
+
+        <section class="route-selector"
+                 id="route-selector">
+
+            <div class="route-left">
+
+                <div class="route-introduction">
+
+                    <p class="route-eyebrow">
+
+                        NHF / FIND YOUR LINE
+
+                    </p>
+
+                    <h2 class="route-heading" lang="en">
+
+                        <span>FIND</span>
+
+                        <span>YOUR</span>
+
+                        <span class="accent-text">WAY</span>
+
+                        <span class="accent-text">OUT.</span>
+
+                    </h2>
+
+                    <p class="route-description">
+
+                        ყველა მოლაშქრეს საკუთარი გზა აქვს.
+                        აირჩიე შენი მიმართულება.
+
+                    </p>
+
+                </div>
+
+                <div class="route-options"
+                     aria-label="მარშრუტის მიმართულებები">
+
+                    <button type="button"
+                            class="route-option active"
+                            data-route="0"
+                            aria-pressed="true">
+
+                        <span class="route-option-number">01</span>
+
+                        <span class="route-option-name">
+                            მთის ბილიკები
+                        </span>
+
+                        <span class="route-option-arrow">↗</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="route-option"
+                            data-route="1"
+                            aria-pressed="false">
+
+                        <span class="route-option-number">02</span>
+
+                        <span class="route-option-name">
+                            ხეობები და ტბები
+                        </span>
+
+                        <span class="route-option-arrow">↗</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="route-option"
+                            data-route="2"
+                            aria-pressed="false">
+
+                        <span class="route-option-number">03</span>
+
+                        <span class="route-option-name">
+                            ღამის მარშრუტები
+                        </span>
+
+                        <span class="route-option-arrow">↗</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="route-right"
+                 id="routeRight"
+                 aria-live="polite">
+
+                <div class="route-image-area">
+
+                    <img src="images/route-01.jpg"
+                         id="routeImage"
+                         class="route-image"
+                         alt="მესტია — უშგული"
+                         loading="lazy">
+
+                    <div class="route-image-overlay"></div>
+
+                    <div class="route-image-content">
+
+                        <p class="route-image-category"
+                           id="routeCategory">
+
+                            01 / მთის ბილიკები
+
+                        </p>
+
+                        <h3 id="routeTitle">
+
+                            მესტია — უშგული
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="route-bottom">
+
+                    <div class="route-map">
+
+                        <svg viewBox="0 0 400 220"
+                             preserveAspectRatio="xMidYMid meet"
+                             role="img"
+                             aria-label="მარშრუტის პირობითი სქემა">
+
+                            <g id="contourLines"></g>
+
+                            <path
+                                id="routePath"
+                                d="M35 185 L90 135 L125 155 L180 90 L215 120 L280 45 L320 70 L365 25"
+                                fill="none"
+                                stroke="#ff4d21"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"/>
+
+                            <circle id="routeStart"
+                                    cx="35"
+                                    cy="185"
+                                    r="5"
+                                    fill="#ff4d21"/>
+
+                            <circle id="routeEnd"
+                                    cx="365"
+                                    cy="25"
+                                    r="5"
+                                    fill="#e9e7de"/>
+
+                        </svg>
+
+                        <span class="map-label map-start">
+                            START
+                        </span>
+
+                        <span class="map-label map-finish">
+                            FINISH
+                        </span>
+
+                    </div>
+
+
+                    <div class="route-information">
+
+                        <div class="route-statistics">
+
+                            <div class="route-statistic">
+
+                                <span>მანძილი</span>
+
+                                <strong id="routeDistance">
+                                    — კმ
+                                </strong>
+
+                            </div>
+
+                            <div class="route-statistic">
+
+                                <span>აღმართი</span>
+
+                                <strong id="routeAscent">
+                                    — მ
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <a href="trail-details.html?route=mestia-ushguli"
+                           class="button route-details-button"
+                           id="routeDetails">
+
+                            მარშრუტის დეტალები
+
+                            <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================
+             FEATURED ROUTES
+        ============================== -->
+
+        <section class="featured-section"
+                 id="featured-trails">
+
+            <div class="featured-header">
+
+                <p class="featured-eyebrow">
+
+                    NHF / FEATURED TRAILS
+
+                </p>
+
+                <h2 class="featured-heading">
+
+                    აღმოაჩინე ახალი ბილიკები.
+
+                </h2>
+
+            </div>
+
+
+            <div class="featured-grid">
+
+
+                <!-- CARD 01 -->
+
+                <a href="trail-details.html?route=mestia-ushguli"
+                   class="featured-card">
+
+                    <div class="featured-image-container">
+
+                        <img src="images/route-01.jpg"
+                             alt="სვანეთის მთები"
+                             class="featured-image"
+                             loading="lazy">
+
+                    </div>
+
+                    <div class="featured-card-content">
+
+                        <h3 class="featured-card-title">
+
+                            მესტია — უშგული
+
+                        </h3>
+
+                        <div class="featured-card-meta">
+
+                            <span>01</span>
+
+                            <span class="meta-dot"></span>
+
+                            <span>სვანეთი</span>
+
+                        </div>
+
+                        <div class="featured-profile">
+
+                            <svg viewBox="0 0 400 80"
+                                 role="img"
+                                 aria-label="სიმაღლის პროფილის პირობითი ილუსტრაცია">
+
+                                <path
+                                    d="M10 65 L35 60 L55 63 L85 43 L105 48 L135 35 L165 45 L195 22 L220 30 L255 8 L285 27 L315 37 L345 20 L390 31"
+                                    class="profile-line"/>
+
+                                <circle cx="10"
+                                        cy="65"
+                                        r="4"
+                                        class="profile-point"/>
+
+                                <circle cx="390"
+                                        cy="31"
+                                        r="4"
+                                        class="profile-point"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- CARD 02 -->
+
+                <a href="trail-details.html?route=abudelauri"
+                   class="featured-card">
+
+                    <div class="featured-image-container">
+
+                        <img src="images/route-02.jpg"
+                             alt="აბუდელაურის ტბები"
+                             class="featured-image"
+                             loading="lazy">
+
+                    </div>
+
+                    <div class="featured-card-content">
+
+                        <h3 class="featured-card-title">
+
+                            აბუდელაურის ტბები
+
+                        </h3>
+
+                        <div class="featured-card-meta">
+
+                            <span>02</span>
+
+                            <span class="meta-dot"></span>
+
+                            <span>ხევსურეთი</span>
+
+                        </div>
+
+                        <div class="featured-profile">
+
+                            <svg viewBox="0 0 400 80"
+                                 role="img"
+                                 aria-label="სიმაღლის პროფილის პირობითი ილუსტრაცია">
+
+                                <path
+                                    d="M10 65 C55 62 70 40 105 48 S160 65 175 40 S135 15 210 22 S265 35 285 19 S340 25 390 10"
+                                    class="profile-line"/>
+
+                                <circle cx="10"
+                                        cy="65"
+                                        r="4"
+                                        class="profile-point"/>
+
+                                <circle cx="390"
+                                        cy="10"
+                                        r="4"
+                                        class="profile-point"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- CARD 03 -->
+
+                <a href="trail-details.html?route=night-hike"
+                   class="featured-card">
+
+                    <div class="featured-image-container">
+
+                        <img src="images/route-03.jpg"
+                             alt="მთები ღამით"
+                             class="featured-image"
+                             loading="lazy">
+
+                    </div>
+
+                    <div class="featured-card-content">
+
+                        <h3 class="featured-card-title">
+
+                            ღამის ლაშქრობა
+
+                        </h3>
+
+                        <div class="featured-card-meta">
+
+                            <span>03</span>
+
+                            <span class="meta-dot"></span>
+
+                            <span>ღამის მარშრუტები</span>
+
+                        </div>
+
+                        <div class="featured-profile">
+
+                            <svg viewBox="0 0 400 80"
+                                 role="img"
+                                 aria-label="სიმაღლის პროფილის პირობითი ილუსტრაცია">
+
+                                <path
+                                    d="M10 65 L45 58 L80 39 L115 45 L145 18 L180 26 L215 40 L245 18 L280 8 L320 30 L355 42 L390 26"
+                                    class="profile-line"/>
+
+                                <circle cx="10"
+                                        cy="65"
+                                        r="4"
+                                        class="profile-point"/>
+
+                                <circle cx="390"
+                                        cy="26"
+                                        r="4"
+                                        class="profile-point"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================
+             PANORAMIC BANNER
+        ============================== -->
+
+        <section class="panoramic-banner"
+                 id="join-federation">
+
+            <div class="banner-background"></div>
+
+            <div class="banner-overlay"></div>
+
+            <div class="banner-content">
+
+                <h2 class="banner-heading">
+
+                    <span>
+
+                        ბუნება გვაძლევს მეტს.
+
+                    </span>
+
+                    <span>
+
+                        თავისუფლებას.
+
+                    </span>
+
+                    <span class="accent-text">
+
+                        თავგადასავალს.
+
+                    </span>
+
+                </h2>
+
+                <a href="membership.html"
+                   class="button banner-button">
+
+                    გაწევრიანდი
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================
+             FIELD GUIDE
+        ============================== -->
+
+        <section class="field-guide"
+                 id="field-guide">
+
+
+            <!-- LEFT INTRODUCTION -->
+
+            <div class="guide-introduction">
+
+                <div class="guide-heading-group">
+
+                    <p class="guide-eyebrow">
+
+                        NHF / KNOW BEFORE YOU GO
+
+                    </p>
+
+                    <h2 class="guide-heading" lang="en">
+
+                        <span>FIELD</span>
+
+                        <span>GUIDE.</span>
+
+                    </h2>
+
+                    <p class="guide-description">
+
+                        ყველაფერი, რაც ლაშქრობამდე
+                        უნდა იცოდე.
+
+                    </p>
+
+                </div>
+
+                <div class="guide-direction"
+                     aria-hidden="true">
+
+                    ↘
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT LINKS -->
+
+            <div class="guide-links">
+
+
+                <!-- GUIDE 01 -->
+
+                <a href="education.html#equipment"
+                   class="guide-link">
+
+                    <span class="guide-number">
+
+                        01
+
+                    </span>
+
+                    <div class="guide-link-text">
+
+                        <h3>
+
+                            მზადება და აღჭურვილობა.
+
+                        </h3>
+
+                        <span class="guide-english" lang="en">
+
+                            PREPARATION &amp; EQUIPMENT
+
+                        </span>
+
+                    </div>
+
+                    <span class="guide-arrow"
+                          aria-hidden="true">
+
+                        ↗
+
+                    </span>
+
+                </a>
+
+
+                <!-- GUIDE 02 -->
+
+                <a href="education.html#safety"
+                   class="guide-link">
+
+                    <span class="guide-number">
+
+                        02
+
+                    </span>
+
+                    <div class="guide-link-text">
+
+                        <h3>
+
+                            უსაფრთხოება და ნავიგაცია.
+
+                        </h3>
+
+                        <span class="guide-english" lang="en">
+
+                            SAFETY &amp; NAVIGATION
+
+                        </span>
+
+                    </div>
+
+                    <span class="guide-arrow"
+                          aria-hidden="true">
+
+                        ↗
+
+                    </span>
+
+                </a>
+
+
+                <!-- GUIDE 03 -->
+
+                <a href="education.html#environment"
+                   class="guide-link">
+
+                    <span class="guide-number">
+
+                        03
+
+                    </span>
+
+                    <div class="guide-link-text">
+
+                        <h3>
+
+                            ბუნების დაცვა და პასუხისმგებლობა.
+
+                        </h3>
+
+                        <span class="guide-english" lang="en">
+
+                            NATURE &amp; RESPONSIBILITY
+
+                        </span>
+
+                    </div>
+
+                    <span class="guide-arrow"
+                          aria-hidden="true">
+
+                        ↗
+
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
 
     </main>
 
 
-    <!-- FOOTER -->
+<!-- =============================
+     SITE FOOTER
+============================== -->
 
-    <footer class="footer">
-
-    </footer>
+<footer class="site-footer" id="footer">
 
 
-    <!-- JAVASCRIPT -->
+    <!-- TOP LABELS -->
 
-    <script src="js/translations.js"></script>
-    <script src="js/main.js"></script>
+    <div class="footer-top">
+
+        <span lang="en">
+
+            NHF / NATIONAL HIKING FEDERATION
+
+        </span>
+
+        <span lang="en">
+
+            GEORGIA
+
+        </span>
+
+    </div>
+
+
+    <!-- LARGE FOOTER SLOGAN -->
+
+    <a href="membership.html"
+       class="footer-headline"
+       aria-label="გაწევრიანდი ფედერაციაში">
+
+
+        <span class="footer-headline-first">
+
+            GET OUT
+
+        </span>
+
+
+        <span class="footer-headline-second">
+
+            <span>
+
+                THERE.
+
+            </span>
+
+
+            <svg class="footer-headline-arrow"
+                 viewBox="0 0 100 100"
+                 aria-hidden="true">
+
+                <path
+                    d="M10 90 L90 10 M20 10 H90 V80"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="9"
+                    stroke-linecap="square"
+                    stroke-linejoin="miter"/>
+
+            </svg>
+
+        </span>
+
+    </a>
+
+
+    <!-- FOOTER NAVIGATION -->
+
+    <div class="footer-grid">
+
+
+        <!-- =============================
+             COLUMN 01 / BRAND
+        ============================== -->
+
+        <div class="footer-brand">
+
+            <a href="index.html"
+               class="footer-logo-link">
+
+                <img
+                    src="images/logo.png"
+                    alt="მოლაშქრეთა ეროვნული ფედერაცია"
+                    class="footer-logo"
+                    loading="lazy">
+
+            </a>
+
+            <p class="footer-brand-ka">
+
+                მოლაშქრეთა ეროვნული ფედერაცია
+
+            </p>
+
+            <p class="footer-brand-en" lang="en">
+
+                NATIONAL HIKING FEDERATION
+
+            </p>
+
+        </div>
+
+
+        <!-- =============================
+             COLUMN 02 / FEDERATION
+        ============================== -->
+
+        <div class="footer-column">
+
+            <h3>ფედერაცია</h3>
+
+            <a href="federation.html">
+
+                ჩვენ შესახებ
+
+            </a>
+
+            <a href="structure.html">
+
+                სტრუქტურა
+
+            </a>
+
+            <a href="regions.html">
+
+                რეგიონული შტაბები
+
+            </a>
+
+            <a href="clubs.html">
+
+                კლუბები
+
+            </a>
+
+            <a href="membership.html">
+
+                გაწევრიანება
+
+            </a>
+
+        </div>
+
+
+        <!-- =============================
+             COLUMN 03 / EXPLORE
+        ============================== -->
+
+        <div class="footer-column">
+
+            <h3>აღმოაჩინე</h3>
+
+            <a href="trails.html">
+
+                ბილიკები
+
+            </a>
+
+            <a href="expeditions.html">
+
+                ექსპედიციები
+
+            </a>
+
+            <a href="events.html">
+
+                ღონისძიებები
+
+            </a>
+
+            <a href="education.html">
+
+                განათლება და უსაფრთხოება
+
+            </a>
+
+            <a href="research.html">
+
+                კვლევა
+
+            </a>
+
+        </div>
+
+
+        <!-- =============================
+             COLUMN 04 / CONTACT
+        ============================== -->
+
+        <div class="footer-column">
+
+            <h3>დაგვიკავშირდი</h3>
+
+            <a href="contact.html">
+
+                საკონტაქტო ინფორმაცია ↗
+
+            </a>
+
+
+            <!-- SOCIAL MEDIA -->
+
+            <div class="footer-socials"
+                 aria-label="სოციალური ქსელები">
+
+
+                <!-- FACEBOOK -->
+
+                <span class="social-link"
+                      title="Facebook">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <path
+                            d="M14 21V13H17L17.5 9H14V7C14 5.8 14.5 5 16 5H18V1.5C17 1.2 16 1 14.5 1C11 1 9 3 9 7V9H6V13H9V21Z"
+                            fill="currentColor"/>
+
+                    </svg>
+
+                </span>
+
+
+                <!-- INSTAGRAM -->
+
+                <span class="social-link"
+                      title="Instagram">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <rect
+                            x="3"
+                            y="3"
+                            width="18"
+                            height="18"
+                            rx="5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"/>
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="4"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"/>
+
+                        <circle
+                            cx="17.5"
+                            cy="6.5"
+                            r="1"
+                            fill="currentColor"/>
+
+                    </svg>
+
+                </span>
+
+
+                <!-- YOUTUBE -->
+
+                <span class="social-link"
+                      title="YouTube">
+
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+
+                        <rect
+                            x="2"
+                            y="5"
+                            width="20"
+                            height="14"
+                            rx="4"
+                            fill="currentColor"/>
+
+                        <path
+                            d="M10 9 L16 12 L10 15Z"
+                            class="youtube-play"/>
+
+                    </svg>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================
+         FOOTER BOTTOM
+    ============================== -->
+
+    <div class="footer-bottom">
+
+
+        <!-- COPYRIGHT -->
+
+        <p class="footer-copyright" lang="en">
+
+            © 2026 NATIONAL HIKING FEDERATION
+
+        </p>
+
+
+        <!-- LEGAL LINKS -->
+
+        <div class="footer-legal">
+
+            <a href="privacy.html">
+
+                კონფიდენციალურობა
+
+            </a>
+
+            <a href="terms.html">
+
+                გამოყენების პირობები
+
+            </a>
+
+        </div>
+
+
+        <!-- BACK TO TOP -->
+
+        <a href="#page-top"
+           class="footer-back-top">
+
+            BACK TO TOP
+
+            <span>↑</span>
+
+        </a>
+
+    </div>
+
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/routes.js"></script>
+<script src="js/effects.js"></script>
 
 </body>
 

@@ -1,0 +1,339 @@
+/* =============================
+   PANORAMIC BANNER VARIABLES
+============================== */
+
+.panoramic-banner {
+
+    /* DIMENSIONS */
+
+    --banner-height:
+        clamp(320px, 30vw, 580px);
+
+
+    /* BACKGROUND */
+
+    --banner-image:
+        url("../images/banner.jpg");
+
+    --banner-image-position: center;
+
+
+    /* OVERLAY */
+
+    --banner-overlay-opacity: 0.55;
+
+
+    /* TYPOGRAPHY */
+
+    --banner-heading-size:
+        clamp(35px, 5.5vw, 106px);
+
+    --banner-heading-weight: 900;
+
+    --banner-line-height: 0.98;
+
+    --banner-letter-spacing: -0.025em;
+
+
+    /* SPACING */
+
+    --banner-padding-x:
+        clamp(20px, 4vw, 80px);
+
+    --banner-padding-y:
+        clamp(25px, 3vw, 60px);
+
+    --banner-content-gap: 24px;
+
+
+    /* BUTTON */
+
+    --banner-button-width: 220px;
+
+    --banner-button-height: 48px;
+
+    --banner-button-font-size: 17px;
+
+}
+
+
+/* =============================
+   MAIN BANNER
+============================== */
+
+.panoramic-banner {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    min-height: var(--banner-height);
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    background-color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+}
+
+
+/* =============================
+   BACKGROUND IMAGE
+============================== */
+
+.banner-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background-image: var(--banner-image);
+
+    background-size: cover;
+
+    background-position:
+        var(--banner-image-position);
+
+    background-repeat: no-repeat;
+
+}
+
+
+/* =============================
+   DARK OVERLAY
+============================== */
+
+.banner-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    background: linear-gradient(
+
+        to right,
+
+        rgba(0, 0, 0, var(--banner-overlay-opacity)),
+
+        rgba(0, 0, 0, 0.25) 55%,
+
+        rgba(0, 0, 0, 0.05)
+
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* =============================
+   CONTENT
+============================== */
+
+.banner-content {
+
+    position: relative;
+
+    width: 100%;
+
+    padding:
+
+        var(--banner-padding-y)
+
+        var(--banner-padding-x);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    gap: var(--banner-content-gap);
+
+}
+
+
+/* =============================
+   MAIN HEADING
+============================== */
+
+.banner-heading {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--banner-heading-size);
+
+    font-weight: var(--banner-heading-weight);
+
+    line-height: var(--banner-line-height);
+
+    letter-spacing: var(--banner-letter-spacing);
+
+    text-align: left;
+
+    color: var(--color-background);
+
+    overflow-wrap: break-word;
+
+}
+
+
+/* =============================
+   HEADING LINES
+============================== */
+
+.banner-heading span {
+
+    display: block;
+
+}
+
+
+/* =============================
+   ORANGE TEXT
+============================== */
+
+.banner-heading .accent-text {
+
+    color: var(--color-accent);
+
+}
+
+
+/* =============================
+   BANNER BUTTON
+============================== */
+
+.banner-button {
+
+    width: var(--banner-button-width);
+
+    min-height: var(--banner-button-height);
+
+    padding: 12px 18px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--banner-button-font-size);
+
+    font-weight: 700;
+
+    background-color: var(--color-accent);
+
+    color: var(--color-dark);
+
+    border: 1px solid var(--color-accent);
+
+    border-radius: 0;
+
+    transition:
+
+        background-color var(--transition-speed),
+
+        color var(--transition-speed);
+
+}
+
+
+/* =============================
+   BUTTON HOVER
+============================== */
+
+.banner-button:hover {
+
+    background-color: var(--color-dark);
+
+    color: var(--color-accent);
+
+}
+
+
+/* =============================
+   TABLET
+============================== */
+
+@media (max-width: 1000px) {
+
+    .panoramic-banner {
+
+        --banner-height: 360px;
+
+        --banner-heading-size:
+            clamp(32px, 6vw, 65px);
+
+        --banner-padding-x: 30px;
+
+        --banner-content-gap: 20px;
+
+    }
+
+}
+
+
+/* =============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+    .panoramic-banner {
+
+        --banner-height: 380px;
+
+        --banner-heading-size:
+            clamp(27px, 7.5vw, 45px);
+
+        --banner-padding-x: 20px;
+
+        --banner-padding-y: 30px;
+
+        --banner-content-gap: 24px;
+
+        --banner-button-width: 180px;
+
+        --banner-button-height: 44px;
+
+        --banner-button-font-size: 15px;
+
+        --banner-overlay-opacity: 0.65;
+
+        --banner-image-position: center;
+
+    }
+
+    .banner-overlay {
+
+        background-color: rgba(0, 0, 0, 0.35);
+
+        background-image: none;
+
+    }
+
+}

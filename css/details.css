@@ -1,0 +1,1249 @@
+/* ==========================================
+   NHF TRAIL DETAILS
+========================================== */
+
+.details-page {
+
+    --details-padding:
+        clamp(20px, 4vw, 80px);
+
+    --details-hero-height:
+        clamp(350px, 38vw, 750px);
+
+    --details-hero-title-size:
+        clamp(35px, 7.5vw, 145px);
+
+    --details-title-size:
+        clamp(28px, 3.8vw, 72px);
+
+    --details-text-size:
+        clamp(15px, 1.2vw, 21px);
+
+    --details-left-width: 68fr;
+    --details-right-width: 32fr;
+
+    --details-grid-gap:
+        clamp(25px, 5vw, 100px);
+
+    --details-section-gap:
+        clamp(30px, 4vw, 75px);
+
+    --details-border: #bcbeb2;
+
+    width: 100%;
+
+    background-color: var(--color-background);
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+}
+
+
+.details-page [hidden] {
+
+    display: none !important;
+
+}
+
+
+.navigation .details-active-link {
+
+    color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.details-hero {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    min-height: var(--details-hero-height);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    background-color: var(--color-dark);
+
+    color: var(--color-background);
+
+}
+
+
+.details-hero-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -3;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+}
+
+
+.details-hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background: linear-gradient(
+
+        to top,
+
+        rgba(0, 0, 0, 0.78),
+
+        rgba(0, 0, 0, 0.15) 70%,
+
+        rgba(0, 0, 0, 0.3)
+
+    );
+
+}
+
+
+.details-hero-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 25px var(--details-padding);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+.details-back-link:hover {
+
+    color: var(--color-accent);
+
+}
+
+
+.details-hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    padding:
+        60px
+        var(--details-padding)
+        40px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+.details-hero-category {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--color-accent);
+
+}
+
+
+.details-hero-content h1 {
+
+    max-width: 100%;
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--details-hero-title-size);
+
+    font-weight: 900;
+
+    line-height: 0.96;
+
+    letter-spacing: -0.025em;
+
+    overflow-wrap: break-word;
+
+}
+
+
+.details-hero-description {
+
+    max-width: 650px;
+
+    font-size: var(--details-text-size);
+
+    line-height: 1.5;
+
+}
+
+
+.details-hero-number {
+
+    position: absolute;
+
+    right: 2vw;
+
+    bottom: -2vw;
+
+    z-index: -1;
+
+    font-size: clamp(120px, 23vw, 440px);
+
+    font-weight: 900;
+
+    line-height: 0.9;
+
+    color: rgba(255, 255, 255, 0.12);
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   MAIN STATISTICS
+========================================== */
+
+.details-statistics {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    padding: 25px var(--details-padding);
+
+    border-bottom: 1px solid var(--details-border);
+
+}
+
+
+.details-stat {
+
+    min-width: 0;
+
+    padding: 10px 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    border-right: 1px solid var(--details-border);
+
+}
+
+
+.details-stat:first-child {
+
+    padding-left: 0;
+
+}
+
+
+.details-stat:last-child {
+
+    border-right: none;
+
+}
+
+
+.details-stat > span {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+.details-stat strong {
+
+    font-size: clamp(22px, 3vw, 58px);
+
+    font-weight: 900;
+
+    line-height: 1.1;
+
+    overflow-wrap: break-word;
+
+}
+
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.details-layout {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, var(--details-left-width))
+
+        minmax(0, var(--details-right-width));
+
+    align-items: start;
+
+    gap: var(--details-grid-gap);
+
+    padding:
+
+        clamp(35px, 5vw, 90px)
+
+        var(--details-padding);
+
+}
+
+
+.details-article {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--details-section-gap);
+
+}
+
+
+.details-section {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+
+.details-eyebrow {
+
+    font-family: var(--font-english);
+
+    color: var(--color-accent);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.details-section-title {
+
+    font-size: var(--details-title-size);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    letter-spacing: -0.025em;
+
+}
+
+
+.details-full-description {
+
+    font-size: var(--details-text-size);
+
+    line-height: 1.7;
+
+    max-width: 850px;
+
+}
+
+
+/* ==========================================
+   ROUTE MAP
+========================================== */
+
+.details-map {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 200px;
+
+    aspect-ratio: 800 / 440;
+
+    overflow: hidden;
+
+    border: 1px solid var(--details-border);
+
+    background-color: #dedfd4;
+
+}
+
+
+.details-map svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+}
+
+
+#detailsContours {
+
+    fill: none;
+
+    stroke: #aeb3a4;
+
+    stroke-width: 0.8;
+
+    opacity: 0.45;
+
+}
+
+
+.details-map-path {
+
+    fill: none;
+
+    stroke: var(--color-accent);
+
+    stroke-width: 4;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+.details-map-empty,
+.details-chart-empty {
+
+    position: absolute;
+
+    inset: 0;
+
+    padding: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+}
+
+
+.details-map-caption {
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+    color: #55584f;
+
+}
+
+
+/* ==========================================
+   ELEVATION PROFILE
+========================================== */
+
+.details-elevation {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 160px;
+
+    border-bottom: 1px solid var(--details-dark,
+                                     #171916);
+
+}
+
+
+.details-elevation svg {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 160px;
+
+}
+
+
+.elevation-area {
+
+    fill: #cdd1c4;
+
+}
+
+
+.elevation-line {
+
+    fill: none;
+
+    stroke: var(--color-dark);
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+.details-extra-stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+}
+
+
+.details-extra-stats > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.details-extra-stats span {
+
+    font-size: 12px;
+
+}
+
+
+.details-extra-stats strong {
+
+    font-size: clamp(20px, 2.5vw, 40px);
+
+    font-weight: 900;
+
+}
+
+
+/* ==========================================
+   STAGES
+========================================== */
+
+.details-stage {
+
+    display: grid;
+
+    grid-template-columns:
+        75px minmax(0, 1fr);
+
+    gap: 20px;
+
+    padding: 25px 0;
+
+    border-top: 1px solid var(--details-border);
+
+}
+
+
+.details-stage:last-child {
+
+    border-bottom: 1px solid var(--details-border);
+
+}
+
+
+.details-stage-number {
+
+    font-size: 42px;
+
+    font-weight: 900;
+
+    color: var(--color-accent);
+
+}
+
+
+.details-stage-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+
+.details-stage-content h3 {
+
+    font-size: clamp(20px, 2.4vw, 40px);
+
+    font-weight: 900;
+
+    line-height: 1.1;
+
+}
+
+
+.details-stage-content p {
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+
+.details-stage-meta {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+.details-pending {
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #55584f;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--details-border);
+
+}
+
+
+/* ==========================================
+   PRACTICAL ACCORDION
+========================================== */
+
+.details-accordion details {
+
+    border-top: 1px solid var(--details-border);
+
+}
+
+
+.details-accordion details:last-child {
+
+    border-bottom: 1px solid var(--details-border);
+
+}
+
+
+.details-accordion summary {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    cursor: pointer;
+
+    list-style: none;
+
+    font-size: clamp(16px, 1.5vw, 25px);
+
+    font-weight: 700;
+
+}
+
+
+.details-accordion summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+
+.details-accordion summary::after {
+
+    content: "+";
+
+    font-size: 25px;
+
+    font-weight: 400;
+
+}
+
+
+.details-accordion details[open] summary::after {
+
+    content: "−";
+
+}
+
+
+.details-accordion details[open] summary {
+
+    color: var(--color-accent);
+
+}
+
+
+.details-accordion details p {
+
+    padding: 0 30px 25px 0;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   STICKY SIDEBAR
+========================================== */
+
+.details-sidebar {
+
+    position: sticky;
+
+    top: 25px;
+
+    min-width: 0;
+
+    align-self: start;
+
+}
+
+
+.details-plan-card {
+
+    padding: clamp(20px, 2.5vw, 45px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    background-color: var(--color-dark);
+
+    color: var(--color-background);
+
+}
+
+
+.plan-eyebrow {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--color-accent);
+
+}
+
+
+.plan-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-english);
+
+    font-size: clamp(25px, 3.2vw, 60px);
+
+    font-weight: 900;
+
+    line-height: 0.95;
+
+    letter-spacing: -0.025em;
+
+    overflow-wrap: break-word;
+
+}
+
+
+.plan-trail-name {
+
+    padding: 20px 0 0;
+
+    border-top: 1px solid #484b42;
+
+    font-size: clamp(18px, 2vw, 30px);
+
+    font-weight: 900;
+
+}
+
+
+.plan-information {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.plan-info-row {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #484b42;
+
+    font-size: 13px;
+
+}
+
+
+.plan-info-row strong {
+
+    text-align: right;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.plan-gpx-button {
+
+    width: 100%;
+
+    padding: 12px 15px;
+
+    font-size: 14px;
+
+    border-color: var(--color-accent);
+
+}
+
+
+.plan-gpx-unavailable {
+
+    padding: 15px;
+
+    border: 1px solid #484b42;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    color: #b7b9b1;
+
+}
+
+
+.plan-save-button {
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 12px 15px;
+
+    border: 1px solid var(--color-background);
+
+    border-radius: 0;
+
+    background-color: var(--color-background);
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+}
+
+
+.plan-save-button:hover,
+
+.plan-save-button.is-saved {
+
+    background-color: var(--color-accent);
+
+    border-color: var(--color-accent);
+
+}
+
+
+.plan-save-status {
+
+    min-height: 15px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: #b7b9b1;
+
+}
+
+
+.plan-guide-link {
+
+    font-size: 13px;
+
+    text-decoration: underline;
+
+    text-underline-offset: 5px;
+
+}
+
+
+.plan-guide-link:hover {
+
+    color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   NEXT TRAIL
+========================================== */
+
+.details-next {
+
+    padding:
+        35px
+        var(--details-padding);
+
+    border-top: 1px solid var(--details-border);
+
+}
+
+
+.details-next-link {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+
+.details-next-link p {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.details-next-link h2 {
+
+    font-size: clamp(30px, 5.5vw, 105px);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+}
+
+
+.details-next-link > span {
+
+    font-size: clamp(40px, 7vw, 120px);
+
+}
+
+
+.details-next-link:hover {
+
+    color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   NOT FOUND
+========================================== */
+
+.details-not-found {
+
+    min-height: 400px;
+
+    padding: 60px var(--details-padding);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+
+.details-not-found h1 {
+
+    font-size: clamp(35px, 5vw, 90px);
+
+    font-weight: 900;
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .details-page {
+
+        --details-padding: 25px;
+
+        --details-left-width: 62fr;
+
+        --details-right-width: 38fr;
+
+        --details-grid-gap: 25px;
+
+    }
+
+    .details-stat {
+
+        padding: 10px 15px;
+
+    }
+
+    .details-plan-card {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE / SMALL TABLET
+========================================== */
+
+@media (max-width: 800px) {
+
+    .details-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .details-sidebar {
+
+        position: static;
+
+    }
+
+    .plan-heading {
+
+        font-size: clamp(35px, 7vw, 65px);
+
+    }
+
+    .details-hero-content h1 {
+
+        font-size: clamp(35px, 8vw, 70px);
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .details-page {
+
+        --details-padding: 15px;
+
+        --details-hero-height: 430px;
+
+        --details-title-size: 32px;
+
+        --details-section-gap: 40px;
+
+    }
+
+    .details-statistics {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        padding-top: 0;
+
+        padding-bottom: 0;
+
+    }
+
+    .details-stat {
+
+        padding: 20px 10px;
+
+        border-right: none;
+
+        border-bottom: 1px solid var(--details-border);
+
+    }
+
+    .details-stat:nth-child(odd) {
+
+        padding-left: 0;
+
+        border-right: 1px solid var(--details-border);
+
+    }
+
+    .details-stat:nth-child(n+3) {
+
+        border-bottom: none;
+
+    }
+
+    .details-stat strong {
+
+        font-size: 26px;
+
+    }
+
+    .details-stage {
+
+        grid-template-columns:
+            45px minmax(0, 1fr);
+
+        gap: 10px;
+
+    }
+
+    .details-stage-number {
+
+        font-size: 28px;
+
+    }
+
+    .details-extra-stats {
+
+        gap: 10px;
+
+    }
+
+    .details-extra-stats span {
+
+        font-size: 10px;
+
+    }
+
+    .details-hero-top {
+
+        font-size: 10px;
+
+    }
+
+    .details-hero-description {
+
+        font-size: 15px;
+
+    }
+
+}

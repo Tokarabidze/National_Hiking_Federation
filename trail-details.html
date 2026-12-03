@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>მარშრუტი | National Hiking Federation</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/details.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/effects.css">
+
+</head>
+
+<body id="page-top">
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+
+            <img src="images/logo.png"
+                 alt="National Hiking Federation"
+                 class="brand-logo">
+
+            <div class="brand-text">
+
+                <span class="brand-ka">
+                    მოლაშქრეთა ეროვნული ფედერაცია
+                </span>
+
+                <span class="brand-en" lang="en">
+                    NATIONAL HIKING FEDERATION
+                </span>
+
+            </div>
+
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html#about">ფედერაცია</a>
+
+            <a href="trails.html"
+               class="details-active-link">
+                ბილიკები
+            </a>
+
+            <a href="clubs.html">კლუბები</a>
+
+            <a href="education.html">განათლება</a>
+
+            <a href="events.html">ღონისძიებები</a>
+
+            <a href="membership.html"
+               class="mobile-membership">
+                გაწევრიანდი
+            </a>
+
+        </nav>
+
+        <a href="membership.html"
+           class="button membership-button">
+
+            გაწევრიანდი
+
+            <span>↗</span>
+
+        </a>
+
+        <button type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="მენიუს გახსნა"
+                aria-controls="navigation"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="details-page">
+
+
+        <!-- TRAIL NOT FOUND -->
+
+        <section class="details-not-found"
+                 id="trailNotFound"
+                 hidden>
+
+            <h1>მარშრუტი ვერ მოიძებნა.</h1>
+
+            <p>
+                არჩეული მარშრუტი მონაცემთა ბაზაში არ არის.
+            </p>
+
+            <a href="trails.html" class="button">
+
+                ყველა ბილიკი
+
+                <span>↗</span>
+
+            </a>
+
+        </section>
+
+
+        <!-- TRAIL CONTENT -->
+
+        <div id="trailContent" hidden>
+
+
+            <!-- =====================================
+                 HERO IMAGE
+            ====================================== -->
+
+            <section class="details-hero">
+
+                <img id="detailsHeroImage"
+                     class="details-hero-image"
+                     alt="">
+
+                <div class="details-hero-overlay"></div>
+
+
+                <div class="details-hero-top">
+
+                    <a href="trails.html"
+                       class="details-back-link">
+
+                        ← ყველა მარშრუტი
+
+                    </a>
+
+                    <span lang="en">
+                        NHF / TRAIL DATABASE
+                    </span>
+
+                </div>
+
+
+                <div class="details-hero-content">
+
+                    <p class="details-hero-category"
+                       id="detailsCategory">
+
+                        —
+
+                    </p>
+
+                    <h1 id="detailsTitle">
+
+                        —
+
+                    </h1>
+
+                    <p class="details-hero-description"
+                       id="detailsDescription">
+
+                    </p>
+
+                </div>
+
+
+                <span class="details-hero-number"
+                      id="detailsNumber"
+                      aria-hidden="true">
+
+                    01
+
+                </span>
+
+            </section>
+
+
+            <!-- =====================================
+                 MAIN STATISTICS
+            ====================================== -->
+
+            <section class="details-statistics"
+                     aria-label="მარშრუტის პარამეტრები">
+
+                <div class="details-stat">
+
+                    <span>ხანგრძლივობა</span>
+
+                    <strong id="detailsDays">—</strong>
+
+                </div>
+
+                <div class="details-stat">
+
+                    <span>მანძილი</span>
+
+                    <strong id="detailsDistance">—</strong>
+
+                </div>
+
+                <div class="details-stat">
+
+                    <span>ჯამური აღმართი</span>
+
+                    <strong id="detailsAscent">—</strong>
+
+                </div>
+
+                <div class="details-stat">
+
+                    <span>სირთულე</span>
+
+                    <strong id="detailsDifficulty">—</strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 MAIN TWO COLUMN LAYOUT
+            ====================================== -->
+
+            <div class="details-layout">
+
+
+                <!-- =====================================
+                     LEFT CONTENT
+                ====================================== -->
+
+                <article class="details-article">
+
+
+                    <!-- INTRODUCTION -->
+
+                    <section class="details-section">
+
+                        <p class="details-eyebrow">
+
+                            NHF / THE ROUTE
+
+                        </p>
+
+                        <h2 class="details-section-title">
+
+                            აღმოაჩინე შენი გზა.
+
+                        </h2>
+
+                        <p class="details-full-description"
+                           id="detailsFullDescription">
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- =====================================
+                         ROUTE MAP
+                    ====================================== -->
+
+                    <section class="details-section">
+
+                        <div class="details-map">
+
+                            <svg id="detailsMap"
+                                 viewBox="0 0 800 440"
+                                 role="img"
+                                 aria-label="მარშრუტის კოორდინატების სქემა">
+
+                                <g id="detailsContours"></g>
+
+                                <path id="detailsMapPath"
+                                      class="details-map-path"/>
+
+                                <circle id="detailsMapStart"
+                                        r="6"
+                                        fill="#ff4d21"
+                                        visibility="hidden"/>
+
+                                <circle id="detailsMapEnd"
+                                        r="6"
+                                        fill="#171916"
+                                        visibility="hidden"/>
+
+                            </svg>
+
+                            <div class="details-map-empty"
+                                 id="mapEmpty">
+
+                                GPS მონაცემები ჯერ არ არის დამატებული.
+
+                            </div>
+
+                        </div>
+
+                        <p class="details-map-caption">
+
+                            მარშრუტის სქემა — არ გამოიყენოთ
+                            დამოუკიდებელი ნავიგაციისთვის.
+
+                        </p>
+
+                    </section>
+
+
+                    <!-- =====================================
+                         ELEVATION PROFILE
+                    ====================================== -->
+
+                    <section class="details-section">
+
+                        <p class="details-eyebrow">
+
+                            NHF / ELEVATION PROFILE
+
+                        </p>
+
+                        <h2 class="details-section-title">
+
+                            სიმაღლის პროფილი.
+
+                        </h2>
+
+                        <div class="details-elevation">
+
+                            <svg id="elevationChart"
+                                 viewBox="0 0 800 200"
+                                 role="img"
+                                 aria-label="მარშრუტის სიმაღლის პროფილი">
+
+                                <path id="elevationArea"
+                                      class="elevation-area"/>
+
+                                <path id="elevationLine"
+                                      class="elevation-line"/>
+
+                            </svg>
+
+                            <p class="details-chart-empty"
+                               id="elevationEmpty">
+
+                                სიმაღლის მონაცემები ჯერ არ არის დამატებული.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="details-extra-stats">
+
+                            <div>
+
+                                <span>მინ. სიმაღლე</span>
+
+                                <strong id="detailsMinAltitude">—</strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>მაქს. სიმაღლე</span>
+
+                                <strong id="detailsMaxAltitude">—</strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>ჯამური დაღმართი</span>
+
+                                <strong id="detailsDescent">—</strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =====================================
+                         TRAIL STAGES
+                    ====================================== -->
+
+                    <section class="details-section">
+
+                        <p class="details-eyebrow">
+
+                            NHF / THE ITINERARY
+
+                        </p>
+
+                        <h2 class="details-section-title">
+
+                            მარშრუტის ეტაპები.
+
+                        </h2>
+
+                        <div id="detailsStages"></div>
+
+                    </section>
+
+
+                    <!-- =====================================
+                         PRACTICAL INFORMATION
+                    ====================================== -->
+
+                    <section class="details-section">
+
+                        <p class="details-eyebrow">
+
+                            NHF / KNOW BEFORE YOU GO
+
+                        </p>
+
+                        <h2 class="details-section-title">
+
+                            პრაქტიკული ინფორმაცია.
+
+                        </h2>
+
+                        <div class="details-accordion"
+                             id="detailsPractical">
+
+                        </div>
+
+                    </section>
+
+                </article>
+
+
+                <!-- =====================================
+                     RIGHT STICKY PANEL
+                ====================================== -->
+
+                <aside class="details-sidebar">
+
+                    <div class="details-plan-card">
+
+                        <p class="plan-eyebrow">
+
+                            NHF / PLAN YOUR HIKE
+
+                        </p>
+
+                        <h2 class="plan-heading"
+                            lang="en">
+
+                            <span>PLAN YOUR</span>
+
+                            <span class="accent-text">
+                                ADVENTURE.
+                            </span>
+
+                        </h2>
+
+
+                        <h3 class="plan-trail-name"
+                            id="planTrailName">
+
+                        </h3>
+
+
+                        <div class="plan-information">
+
+                            <div class="plan-info-row">
+
+                                <span>რეგიონი</span>
+
+                                <strong id="planRegion">—</strong>
+
+                            </div>
+
+                            <div class="plan-info-row">
+
+                                <span>საწყისი წერტილი</span>
+
+                                <strong id="planStart">—</strong>
+
+                            </div>
+
+                            <div class="plan-info-row">
+
+                                <span>საბოლოო წერტილი</span>
+
+                                <strong id="planEnd">—</strong>
+
+                            </div>
+
+                            <div class="plan-info-row">
+
+                                <span>სეზონი</span>
+
+                                <strong id="planSeason">—</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- GPX DOWNLOAD -->
+
+                        <a class="button plan-gpx-button"
+                           id="downloadGpx"
+                           download
+                           hidden>
+
+                            GPX ფაილის ჩამოტვირთვა
+
+                            <span>↓</span>
+
+                        </a>
+
+                        <p id="gpxUnavailable"
+                           class="plan-gpx-unavailable">
+
+                            GPX ფაილი ჯერ მიუწვდომელია.
+
+                        </p>
+
+
+                        <!-- SAVE TRAIL -->
+
+                        <button type="button"
+                                class="plan-save-button"
+                                id="saveTrail"
+                                aria-pressed="false">
+
+                            მარშრუტის შენახვა
+
+                        </button>
+
+                        <p class="plan-save-status"
+                           id="saveStatus"
+                           aria-live="polite">
+
+                        </p>
+
+
+                        <a href="education.html"
+                           class="plan-guide-link">
+
+                            სალაშქრო სახელმძღვანელო ↗
+
+                        </a>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <!-- =====================================
+                 NEXT TRAIL
+            ====================================== -->
+
+            <section class="details-next"
+                     id="nextTrailSection"
+                     hidden>
+
+                <a id="nextTrailLink"
+                   class="details-next-link">
+
+                    <div>
+
+                        <p>
+                            NHF / შემდეგი მარშრუტი
+                        </p>
+
+                        <h2 id="nextTrailTitle"></h2>
+
+                    </div>
+
+                    <span>↗</span>
+
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer" id="footer">
+
+        <div class="footer-top">
+
+            <span lang="en">
+                NHF / NATIONAL HIKING FEDERATION
+            </span>
+
+            <span lang="en">GEORGIA</span>
+
+        </div>
+
+
+        <a href="membership.html"
+           class="footer-headline"
+           aria-label="გაწევრიანდი ფედერაციაში">
+
+            <span class="footer-headline-first"
+                  lang="en">
+
+                GET
+
+            </span>
+
+            <span class="footer-headline-second">
+
+                <span lang="en">OUT THERE.</span>
+
+            </span>
+
+        </a>
+
+
+        <div class="footer-grid">
+
+
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo-link">
+
+                    <img src="images/logo.png"
+                         alt="National Hiking Federation"
+                         class="footer-logo"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-brand-ka">
+
+                    მოლაშქრეთა ეროვნული ფედერაცია
+
+                </p>
+
+                <p class="footer-brand-en" lang="en">
+
+                    NATIONAL HIKING FEDERATION
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>ფედერაცია</h3>
+
+                <a href="federation.html">ჩვენ შესახებ</a>
+
+                <a href="structure.html">სტრუქტურა</a>
+
+                <a href="regions.html">რეგიონული შტაბები</a>
+
+                <a href="clubs.html">კლუბები</a>
+
+                <a href="membership.html">გაწევრიანება</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>აღმოაჩინე</h3>
+
+                <a href="trails.html">ბილიკები</a>
+
+                <a href="expeditions.html">ექსპედიციები</a>
+
+                <a href="events.html">ღონისძიებები</a>
+
+                <a href="education.html">
+                    განათლება და უსაფრთხოება
+                </a>
+
+                <a href="research.html">კვლევა</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>დაგვიკავშირდი</h3>
+
+                <a href="contact.html">
+                    საკონტაქტო ინფორმაცია ↗
+                </a>
+
+                <div class="footer-socials"
+                     aria-label="სოციალური ქსელები">
+
+                    <span class="social-link"
+                          title="Facebook">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path
+                                d="M14 21V13H17L17.5 9H14V7C14 5.8 14.5 5 16 5H18V1.5C17 1.2 16 1 14.5 1C11 1 9 3 9 7V9H6V13H9V21Z"
+                                fill="currentColor"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span class="social-link"
+                          title="Instagram">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="3" y="3"
+                                  width="18" height="18"
+                                  rx="5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"/>
+
+                            <circle cx="12" cy="12"
+                                    r="4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"/>
+
+                            <circle cx="17.5" cy="6.5"
+                                    r="1"
+                                    fill="currentColor"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span class="social-link"
+                          title="YouTube">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="2" y="5"
+                                  width="20" height="14"
+                                  rx="4"
+                                  fill="currentColor"/>
+
+                            <path d="M10 9 L16 12 L10 15Z"
+                                  class="youtube-play"/>
+
+                        </svg>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p class="footer-copyright">
+
+                © 2026 NATIONAL HIKING FEDERATION
+
+            </p>
+
+            <div class="footer-legal">
+
+                <a href="privacy.html">
+                    კონფიდენციალურობა
+                </a>
+
+                <a href="terms.html">
+                    გამოყენების პირობები
+                </a>
+
+            </div>
+
+            <a href="#page-top"
+               class="footer-back-top">
+
+                BACK TO TOP
+
+                <span>↑</span>
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="data/trails.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/details.js"></script>
+    <script src="js/effects.js"></script>
+
+</body>
+
+</html>

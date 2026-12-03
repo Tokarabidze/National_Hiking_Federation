@@ -1,0 +1,307 @@
+/* =============================
+   SMALLER DESKTOP SCREENS
+============================== */
+
+@media (max-width: 1450px) {
+
+    .site-header {
+
+        --logo-width: 52px;
+        --logo-height: 52px;
+
+        --brand-font-size-ka: 14px;
+        --brand-font-size-en: 12px;
+
+        --navigation-font-size: 16px;
+        --navigation-gap: 15px;
+
+        --membership-width: 135px;
+
+        column-gap: 15px;
+
+    }
+
+}
+
+@media (max-width: 1250px) {
+
+    .site-header {
+
+        --logo-width: 48px;
+        --logo-height: 48px;
+
+        --brand-font-size-ka: 12px;
+        --brand-font-size-en: 10px;
+
+        --navigation-font-size: 14px;
+        --navigation-gap: 12px;
+
+        --membership-width: 120px;
+
+    }
+
+    .membership-button {
+        font-size: 14px;
+    }
+
+}
+
+/* =============================
+   TABLETS
+============================== */
+
+@media (max-width: 1100px) {
+
+    :root {
+        --header-height: 70px;
+    }
+
+    .site-header {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto;
+
+    }
+
+    .membership-button {
+        display: none;
+    }
+
+    .menu-toggle {
+
+        width: 42px;
+        height: 42px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 7px;
+
+        background-color: transparent;
+
+        border: 1px solid var(--color-dark);
+
+    }
+
+    .menu-toggle span {
+
+        width: 22px;
+        height: 2px;
+
+        background-color: var(--color-dark);
+
+    }
+
+    .navigation {
+
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        display: none;
+
+        height: auto;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 20px var(--page-padding);
+
+        background-color: var(--color-background);
+
+        border-bottom: 1px solid var(--color-dark);
+
+    }
+
+    .navigation.is-open {
+        display: flex;
+    }
+
+    .navigation a {
+
+        height: auto;
+
+        padding: 16px 0;
+
+        justify-content: flex-start;
+
+        border-bottom: 1px solid var(--color-dark);
+
+        font-size: 18px;
+
+    }
+
+    .navigation a::after {
+        display: none;
+    }
+
+    .navigation .mobile-membership {
+
+        display: block;
+
+        background-color: var(--color-accent);
+
+        color: var(--color-dark);
+
+        padding: 16px;
+
+        margin-top: 15px;
+
+    }
+
+}
+
+/* =============================
+   MOBILE PHONES
+============================== */
+
+@media (max-width: 600px) {
+
+    :root {
+
+        --header-height: 65px;
+        --page-padding: 12px;
+        --hero-side-width: 30px;
+
+    }
+
+    .site-header {
+
+        --logo-width: 40px;
+        --logo-height: 45px;
+
+        --brand-font-size-ka: 11px;
+        --brand-font-size-en: 9px;
+
+        column-gap: 10px;
+
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-text {
+
+        padding-left: 8px;
+
+        gap: 3px;
+
+    }
+
+    .brand-ka,
+    .brand-en {
+
+        white-space: normal;
+
+        overflow-wrap: anywhere;
+
+        letter-spacing: 0;
+
+    }
+
+    .menu-toggle {
+
+        width: 36px;
+        height: 36px;
+
+    }
+
+    .hero {
+
+        min-height: 480px;
+
+        --hero-title-size:
+            clamp(30px, 8.8vw, 55px);
+
+    }
+
+    .hero-content {
+
+        padding: 20px;
+        gap: 20px;
+
+    }
+
+    .hero-title {
+        letter-spacing: -1px;
+    }
+
+    .hero-eyebrow {
+
+        font-size: 11px;
+        letter-spacing: 2px;
+
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-side-text {
+
+        font-size: 9px;
+        letter-spacing: 2px;
+
+    }
+
+    .hero-scroll {
+        font-size: 30px;
+    }
+
+    .hero-button {
+
+        min-width: 0;
+        max-width: 100%;
+
+        font-size: 13px;
+
+        padding: 12px 15px;
+
+        gap: 10px;
+
+    }
+
+    .motto-section {
+        padding: 20px 15px;
+    }
+
+    .motto-section h2 {
+
+        font-size: clamp(22px, 7vw, 45px);
+
+    }
+
+}
+
+/* =============================
+   SHORT DESKTOP WINDOWS
+============================== */
+
+@media (max-height: 700px)
+       and (min-width: 1101px) {
+
+    .hero {
+
+        min-height: 450px;
+
+        --hero-title-size:
+            clamp(45px, 7vw, 100px);
+
+    }
+
+    .hero-content {
+        gap: 15px;
+    }
+
+}

@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>განათლება | National Hiking Federation</title>
+
+    <meta name="description"
+          content="სალაშქრო განათლება, აღჭურვილობა, უსაფრთხოება და გარემოს დაცვა.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/education.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/effects.css">
+
+</head>
+
+<body id="page-top">
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+
+            <img src="images/logo.png"
+                 alt="National Hiking Federation"
+                 class="brand-logo">
+
+            <div class="brand-text">
+
+                <span class="brand-ka">
+                    მოლაშქრეთა ეროვნული ფედერაცია
+                </span>
+
+                <span class="brand-en" lang="en">
+                    NATIONAL HIKING FEDERATION
+                </span>
+
+            </div>
+
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html#about">ფედერაცია</a>
+
+            <a href="trails.html">ბილიკები</a>
+
+            <a href="clubs.html">კლუბები</a>
+
+            <a href="education.html"
+               class="education-active-link"
+               aria-current="page">
+
+                განათლება
+
+            </a>
+
+            <a href="events.html">ღონისძიებები</a>
+
+            <a href="membership.html"
+               class="mobile-membership">
+
+                გაწევრიანდი
+
+            </a>
+
+        </nav>
+
+        <a href="membership.html"
+           class="button membership-button">
+
+            გაწევრიანდი
+
+            <span>↗</span>
+
+        </a>
+
+        <button type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="მენიუს გახსნა"
+                aria-controls="navigation"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <main class="education-page">
+
+
+        <!-- =====================================
+             EDUCATION HERO
+        ====================================== -->
+
+        <section class="education-hero">
+
+            <p class="education-eyebrow">
+
+                <span class="education-square"></span>
+
+                NHF / FIELD GUIDE / 001
+
+            </p>
+
+            <h1 class="education-hero-title" lang="en">
+
+                <span>PACK LIGHT.</span>
+
+                <span class="accent-text">
+
+                    BE READY.
+
+                </span>
+
+            </h1>
+
+            <div class="education-hero-bottom">
+
+                <p>
+
+                    ყველაფერი, რაც ლაშქრობამდე უნდა იცოდე.
+                    ცოდნა, მომზადება და პასუხისმგებლობა
+                    უსაფრთხო თავგადასავლის საფუძველია.
+
+                </p>
+
+                <span lang="en">
+
+                    KNOW BEFORE YOU GO.
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION NAVIGATION
+        ====================================== -->
+
+        <nav class="education-navigation"
+             aria-label="განათლების კატეგორიები">
+
+            <a href="#equipment">
+
+                01 / აღჭურვილობა
+
+            </a>
+
+            <a href="#saved-trails">
+
+                02 / შენახული ბილიკები
+
+            </a>
+
+            <a href="#safety">
+
+                03 / უსაფრთხოება
+
+            </a>
+
+            <a href="#environment">
+
+                04 / გარემოს დაცვა
+
+            </a>
+
+        </nav>
+
+
+        <!-- =====================================
+             EQUIPMENT CHECKLIST
+        ====================================== -->
+
+        <section class="equipment-section"
+                 id="equipment">
+
+            <div class="equipment-introduction">
+
+                <p class="education-eyebrow">
+
+                    01 / FIELD KIT
+
+                </p>
+
+                <h2 class="equipment-heading" lang="en">
+
+                    <span>READY</span>
+
+                    <span>WHEN</span>
+
+                    <span class="accent-text">YOU ARE.</span>
+
+                </h2>
+
+                <p class="equipment-description">
+
+                    მოამზადე აღჭურვილობა.
+                    მონიშნე ნივთები, რომლებიც უკვე მზად გაქვს.
+
+                </p>
+
+                <div class="equipment-progress">
+
+                    <strong id="equipmentPercent">
+
+                        0%
+
+                    </strong>
+
+                    <div class="equipment-progress-track"
+                         role="progressbar"
+                         id="equipmentProgress"
+                         aria-label="აღჭურვილობის მომზადება"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="0">
+
+                        <div id="equipmentProgressBar"></div>
+
+                    </div>
+
+                    <p id="equipmentCount"
+                       aria-live="polite">
+
+                        0 / 0 ნივთი
+
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        id="resetEquipment"
+                        class="equipment-reset">
+
+                    სიის გასუფთავება
+
+                    <span>×</span>
+
+                </button>
+
+                <p class="equipment-storage-note"
+                   id="equipmentStorageNote">
+
+                    მონიშვნები ინახება ამ ბრაუზერში.
+
+                </p>
+
+            </div>
+
+
+            <!-- DYNAMIC CHECKLIST -->
+
+            <div class="equipment-list"
+                 id="equipmentList">
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SAVED TRAILS
+        ====================================== -->
+
+        <section class="saved-trails-section"
+                 id="saved-trails">
+
+            <div class="saved-trails-header">
+
+                <div>
+
+                    <p class="education-eyebrow">
+
+                        02 / SAVED TRAILS
+
+                    </p>
+
+                    <h2 class="saved-trails-heading"
+                        lang="en">
+
+                        <span>YOUR NEXT</span>
+
+                        <span class="accent-text">
+
+                            GOOD STORY.
+
+                        </span>
+
+                    </h2>
+
+                </div>
+
+                <div class="saved-trails-description">
+
+                    <p>
+
+                        შეინახე შენთვის საინტერესო მარშრუტები
+                        და დაგეგმე შემდეგი ლაშქრობა.
+
+                    </p>
+
+                    <strong id="savedTrailsCount">
+
+                        00 / SAVED
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="saved-trails-grid"
+                 id="savedTrailsGrid">
+
+            </div>
+
+
+            <div class="saved-trails-empty"
+                 id="savedTrailsEmpty">
+
+                <h3>შენი შემდეგი თავგადასავალი აქ იწყება.</h3>
+
+                <p>
+
+                    ჯერ არცერთი მარშრუტი არ გაქვს შენახული.
+
+                </p>
+
+                <a href="trails.html" class="button">
+
+                    აღმოაჩინე ბილიკები
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+            <p id="savedTrailsStatus"
+               class="saved-trails-status"
+               aria-live="polite">
+
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SAFETY & EDUCATION
+        ====================================== -->
+
+        <section class="safety-section"
+                 id="safety">
+
+            <div class="safety-image">
+
+                <img src="images/route-01.jpg"
+                     alt="საქართველოს მთიანი ლანდშაფტი"
+                     loading="lazy">
+
+                <div class="safety-image-label">
+
+                    NHF / EDUCATION & SAFETY
+
+                </div>
+
+            </div>
+
+
+            <div class="safety-content">
+
+                <p class="education-eyebrow">
+
+                    03 / KNOW BEFORE YOU GO
+
+                </p>
+
+                <h2 class="safety-heading">
+
+                    <span>ცოდნა.</span>
+
+                    <span>უსაფრთხოება.</span>
+
+                    <span class="accent-text">
+
+                        პასუხისმგებლობა.
+
+                    </span>
+
+                </h2>
+
+
+                <div class="education-accordion">
+
+
+                    <!-- PLANNING -->
+
+                    <details>
+
+                        <summary>
+
+                            <span class="accordion-number">
+                                01
+                            </span>
+
+                            <span>ლაშქრობის დაგეგმვა</span>
+
+                        </summary>
+
+                        <div class="accordion-content">
+
+                            <p>
+
+                                წინასწარ შეისწავლე მარშრუტი,
+                                ამინდის პროგნოზი, რელიეფი
+                                და ჯგუფის შესაძლებლობები.
+
+                            </p>
+
+                            <p>
+
+                                აცნობე სანდო ადამიანს მარშრუტის
+                                შესახებ და მიუთითე დაბრუნების
+                                სავარაუდო დრო.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- NAVIGATION -->
+
+                    <details>
+
+                        <summary>
+
+                            <span class="accordion-number">
+                                02
+                            </span>
+
+                            <span>რუკა და ნავიგაცია</span>
+
+                        </summary>
+
+                        <div class="accordion-content">
+
+                            <p>
+
+                                წინასწარ ჩამოტვირთე საჭირო
+                                ოფლაინ რუკები და გადაამოწმე
+                                მარშრუტის GPS მონაცემები.
+
+                            </p>
+
+                            <p>
+
+                                თან იქონიე დამუხტული მოწყობილობა,
+                                დამატებითი ენერგიის წყარო
+                                და ალტერნატიული სანავიგაციო საშუალება.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- WEATHER -->
+
+                    <details>
+
+                        <summary>
+
+                            <span class="accordion-number">
+                                03
+                            </span>
+
+                            <span>ამინდი და ბუნებრივი პირობები</span>
+
+                        </summary>
+
+                        <div class="accordion-content">
+
+                            <p>
+
+                                გაითვალისწინე ტემპერატურის,
+                                ქარისა და ნალექის ცვლილება.
+
+                                არ გააგრძელო მარშრუტი,
+                                როდესაც პირობები სახიფათო ხდება.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- FIRST AID -->
+
+                    <details>
+
+                        <summary>
+
+                            <span class="accordion-number">
+                                04
+                            </span>
+
+                            <span>პირველადი დახმარება</span>
+
+                        </summary>
+
+                        <div class="accordion-content">
+
+                            <p>
+
+                                თან იქონიე შესაბამისი პირველადი
+                                დახმარების ნაკრები და გაიარე
+                                პრაქტიკული სწავლება.
+
+                            </p>
+
+                            <p>
+
+                                გადაუდებელი შემთხვევისას
+                                დაუკავშირდი საგანგებო დახმარების
+                                სამსახურს, როდესაც კავშირი ხელმისაწვდომია.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- GROUP SAFETY -->
+
+                    <details>
+
+                        <summary>
+
+                            <span class="accordion-number">
+                                05
+                            </span>
+
+                            <span>ჯგუფური ლაშქრობის უსაფრთხოება</span>
+
+                        </summary>
+
+                        <div class="accordion-content">
+
+                            <p>
+
+                                მოძრაობის ტემპი შეათანხმე ჯგუფის
+                                წევრების შესაძლებლობებთან.
+
+                                რეგულარულად გადაამოწმე ჯგუფის
+                                მდგომარეობა და არ დატოვო
+                                მონაწილე მარტო სახიფათო გარემოში.
+
+                            </p>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ENVIRONMENT
+        ====================================== -->
+
+        <section class="environment-section"
+                 id="environment">
+
+            <div class="environment-introduction">
+
+                <p class="education-eyebrow">
+
+                    04 / RESPONSIBLE HIKING
+
+                </p>
+
+                <h2 class="environment-heading"
+                    lang="en">
+
+                    <span>LEAVE NO</span>
+
+                    <span class="accent-text">
+
+                        TRACE.
+
+                    </span>
+
+                </h2>
+
+                <p>
+
+                    ბუნება ჩვენი საერთო პასუხისმგებლობაა.
+
+                    ჩვენი მიზანია სალაშქრო კულტურის განვითარება
+                    ბუნებრივი გარემოს დაცვასთან ერთად.
+
+                </p>
+
+            </div>
+
+
+            <div class="environment-rules">
+
+                <div class="environment-rule">
+
+                    <span>01</span>
+
+                    <h3>დაგეგმე წინასწარ.</h3>
+
+                </div>
+
+                <div class="environment-rule">
+
+                    <span>02</span>
+
+                    <h3>იმოძრავე გამძლე ზედაპირზე.</h3>
+
+                </div>
+
+                <div class="environment-rule">
+
+                    <span>03</span>
+
+                    <h3>ნარჩენები თან წამოიღე.</h3>
+
+                </div>
+
+                <div class="environment-rule">
+
+                    <span>04</span>
+
+                    <h3>დატოვე ბუნება უცვლელად.</h3>
+
+                </div>
+
+                <div class="environment-rule">
+
+                    <span>05</span>
+
+                    <h3>შეამცირე ცეცხლის ზემოქმედება.</h3>
+
+                </div>
+
+                <div class="environment-rule">
+
+                    <span>06</span>
+
+                    <h3>პატივი ეცი ველურ ბუნებას.</h3>
+
+                </div>
+
+                <div class="environment-rule">
+
+                    <span>07</span>
+
+                    <h3>გაითვალისწინე სხვა ვიზიტორები.</h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EDUCATION CTA
+        ====================================== -->
+
+        <section class="education-cta">
+
+            <div>
+
+                <p class="education-eyebrow">
+
+                    NHF / LEARN. EXPLORE. PROTECT.
+
+                </p>
+
+                <h2>
+
+                    <span>მეტი ცოდნა.</span>
+
+                    <span class="accent-text">
+                        მეტი შესაძლებლობა.
+                    </span>
+
+                </h2>
+
+            </div>
+
+            <a href="membership.html"
+               class="button">
+
+                შემოუერთდი ფედერაციას
+
+                <span>↗</span>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer" id="footer">
+
+        <div class="footer-top">
+
+            <span lang="en">
+
+                NHF / NATIONAL HIKING FEDERATION
+
+            </span>
+
+            <span lang="en">GEORGIA</span>
+
+        </div>
+
+        <a href="membership.html"
+           class="footer-headline"
+           aria-label="გაწევრიანდი ფედერაციაში">
+
+            <span class="footer-headline-first"
+                  lang="en">
+
+                GET
+
+            </span>
+
+            <span class="footer-headline-second">
+
+                <span lang="en">OUT THERE.</span>
+
+            </span>
+
+        </a>
+
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo-link">
+
+                    <img src="images/logo.png"
+                         alt="National Hiking Federation"
+                         class="footer-logo"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-brand-ka">
+
+                    მოლაშქრეთა ეროვნული ფედერაცია
+
+                </p>
+
+                <p class="footer-brand-en" lang="en">
+
+                    NATIONAL HIKING FEDERATION
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>ფედერაცია</h3>
+
+                <a href="federation.html">ჩვენ შესახებ</a>
+
+                <a href="structure.html">სტრუქტურა</a>
+
+                <a href="regions.html">რეგიონული შტაბები</a>
+
+                <a href="clubs.html">კლუბები</a>
+
+                <a href="membership.html">გაწევრიანება</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>აღმოაჩინე</h3>
+
+                <a href="trails.html">ბილიკები</a>
+
+                <a href="expeditions.html">ექსპედიციები</a>
+
+                <a href="events.html">ღონისძიებები</a>
+
+                <a href="education.html">
+                    განათლება და უსაფრთხოება
+                </a>
+
+                <a href="research.html">კვლევა</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>დაგვიკავშირდი</h3>
+
+                <a href="contact.html">
+
+                    საკონტაქტო ინფორმაცია ↗
+
+                </a>
+
+                <div class="footer-socials"
+                     aria-label="სოციალური ქსელები">
+
+                    <span class="social-link"
+                          title="Facebook">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path
+                                d="M14 21V13H17L17.5 9H14V7C14 5.8 14.5 5 16 5H18V1.5C17 1.2 16 1 14.5 1C11 1 9 3 9 7V9H6V13H9V21Z"
+                                fill="currentColor"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span class="social-link"
+                          title="Instagram">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="3" y="3"
+                                  width="18" height="18"
+                                  rx="5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"/>
+
+                            <circle cx="12" cy="12"
+                                    r="4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"/>
+
+                            <circle cx="17.5" cy="6.5"
+                                    r="1"
+                                    fill="currentColor"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span class="social-link"
+                          title="YouTube">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="2" y="5"
+                                  width="20" height="14"
+                                  rx="4"
+                                  fill="currentColor"/>
+
+                            <path d="M10 9 L16 12 L10 15Z"
+                                  class="youtube-play"/>
+
+                        </svg>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p class="footer-copyright">
+
+                © 2026 NATIONAL HIKING FEDERATION
+
+            </p>
+
+            <div class="footer-legal">
+
+                <a href="privacy.html">
+
+                    კონფიდენციალურობა
+
+                </a>
+
+                <a href="terms.html">
+
+                    გამოყენების პირობები
+
+                </a>
+
+            </div>
+
+            <a href="#page-top"
+               class="footer-back-top">
+
+                BACK TO TOP
+
+                <span>↑</span>
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="data/trails.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/education.js"></script>
+    <script src="js/effects.js"></script>
+
+</body>
+
+</html>

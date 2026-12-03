@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ბილიკები | National Hiking Federation</title>
+
+    <meta name="description"
+          content="საქართველოს სალაშქრო მარშრუტების კატალოგი.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/catalog.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/effects.css">
+
+</head>
+
+<body id="page-top">
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+
+            <img src="images/logo.png"
+                 alt="National Hiking Federation"
+                 class="brand-logo">
+
+            <div class="brand-text">
+
+                <span class="brand-ka">
+                    მოლაშქრეთა ეროვნული ფედერაცია
+                </span>
+
+                <span class="brand-en" lang="en">
+                    NATIONAL HIKING FEDERATION
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html#about">
+                ფედერაცია
+            </a>
+
+            <a href="trails.html"
+               class="catalog-active-link"
+               aria-current="page">
+                ბილიკები
+            </a>
+
+            <a href="clubs.html">
+                კლუბები
+            </a>
+
+            <a href="education.html">
+                განათლება
+            </a>
+
+            <a href="events.html">
+                ღონისძიებები
+            </a>
+
+            <a href="membership.html"
+               class="mobile-membership">
+                გაწევრიანდი
+            </a>
+
+        </nav>
+
+
+        <a href="membership.html"
+           class="button membership-button">
+
+            გაწევრიანდი
+
+            <span>↗</span>
+
+        </a>
+
+
+        <button type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="მენიუს გახსნა"
+                aria-controls="navigation"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <main class="catalog-page">
+
+
+        <!-- =====================================
+             CATALOG HERO
+        ====================================== -->
+
+        <section class="catalog-hero">
+
+            <div class="catalog-eyebrow">
+
+                <span class="catalog-square"></span>
+
+                <span lang="en">
+                    NHF / THE TRAIL DATABASE
+                </span>
+
+            </div>
+
+
+            <h1 class="catalog-heading" lang="en">
+
+                <span>
+                    FIND YOUR
+                </span>
+
+                <span class="accent-text">
+                    TRAIL.
+                </span>
+
+            </h1>
+
+
+            <div class="catalog-introduction">
+
+                <p>
+
+                    აღმოაჩინე საქართველოს სალაშქრო
+                    მარშრუტები. შეარჩიე შენთვის
+                    შესაფერისი ბილიკი და დაგეგმე
+                    შემდეგი თავგადასავალი.
+
+                </p>
+
+                <div class="catalog-edition" lang="en">
+
+                    <span>LESS SCREEN.</span>
+
+                    <span>MORE FIELD.</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CATALOG FILTERS
+        ====================================== -->
+
+        <section class="catalog-content"
+                 aria-label="ბილიკების კატალოგი">
+
+
+            <div class="catalog-filter-bar">
+
+
+                <!-- CATEGORY BUTTONS -->
+
+                <div class="catalog-categories"
+                     aria-label="ბილიკის კატეგორია">
+
+                    <button type="button"
+                            class="category-button active"
+                            data-category="all"
+                            aria-pressed="true">
+
+                        ყველა ბილიკი
+
+                    </button>
+
+                    <button type="button"
+                            class="category-button"
+                            data-category="mountain"
+                            aria-pressed="false">
+
+                        მთის ბილიკები
+
+                    </button>
+
+                    <button type="button"
+                            class="category-button"
+                            data-category="valley"
+                            aria-pressed="false">
+
+                        ხეობები და ტბები
+
+                    </button>
+
+                    <button type="button"
+                            class="category-button"
+                            data-category="night"
+                            aria-pressed="false">
+
+                        ღამის მარშრუტები
+
+                    </button>
+
+                </div>
+
+
+                <!-- RESULT COUNT -->
+
+                <span class="catalog-count"
+                      id="catalogCount"
+                      aria-live="polite">
+
+                    00 მარშრუტი
+
+                </span>
+
+            </div>
+
+
+            <!-- DETAILED FILTERS -->
+
+            <div class="catalog-filters">
+
+
+                <!-- SEARCH -->
+
+                <div class="catalog-filter">
+
+                    <label for="trailSearch">
+                        ძებნა
+                    </label>
+
+                    <input type="search"
+                           id="trailSearch"
+                           placeholder="მარშრუტის დასახელება">
+
+                </div>
+
+
+                <!-- REGION -->
+
+                <div class="catalog-filter">
+
+                    <label for="regionFilter">
+                        რეგიონი
+                    </label>
+
+                    <select id="regionFilter">
+
+                        <option value="all">
+                            ყველა რეგიონი
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DIFFICULTY -->
+
+                <div class="catalog-filter">
+
+                    <label for="difficultyFilter">
+                        სირთულე
+                    </label>
+
+                    <select id="difficultyFilter">
+
+                        <option value="all">
+                            ყველა დონე
+                        </option>
+
+                        <option value="easy">
+                            მარტივი
+                        </option>
+
+                        <option value="moderate">
+                            საშუალო
+                        </option>
+
+                        <option value="hard">
+                            რთული
+                        </option>
+
+                        <option value="expert">
+                            ძალიან რთული
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DURATION -->
+
+                <div class="catalog-filter">
+
+                    <label for="durationFilter">
+                        ხანგრძლივობა
+                    </label>
+
+                    <select id="durationFilter">
+
+                        <option value="all">
+                            ნებისმიერი
+                        </option>
+
+                        <option value="1">
+                            1 დღე
+                        </option>
+
+                        <option value="2">
+                            2 დღე
+                        </option>
+
+                        <option value="3">
+                            3 დღე და მეტი
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DISTANCE -->
+
+                <div class="catalog-filter">
+
+                    <label for="distanceFilter">
+                        მანძილი
+                    </label>
+
+                    <select id="distanceFilter">
+
+                        <option value="all">
+                            ნებისმიერი
+                        </option>
+
+                        <option value="short">
+                            10 კმ-მდე
+                        </option>
+
+                        <option value="medium">
+                            10–30 კმ
+                        </option>
+
+                        <option value="long">
+                            30 კმ და მეტი
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- RESET -->
+
+                <button type="button"
+                        class="catalog-reset"
+                        id="resetFilters">
+
+                    გასუფთავება
+
+                    <span>×</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 DYNAMIC TRAIL CARDS
+            ====================================== -->
+
+            <div class="catalog-grid"
+                 id="catalogGrid">
+
+                <!-- Cards generated by catalog.js -->
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="catalog-empty"
+                 id="catalogEmpty"
+                 hidden>
+
+                <h2>
+                    მარშრუტი ვერ მოიძებნა.
+                </h2>
+
+                <p>
+
+                    შეცვალე ფილტრაციის პარამეტრები
+                    და სცადე თავიდან.
+
+                </p>
+
+                <button type="button"
+                        class="button"
+                        id="emptyReset">
+
+                    ყველა ბილიკის ჩვენება
+
+                    <span>↗</span>
+
+                </button>
+
+            </div>
+
+
+            <noscript>
+
+                მარშრუტების კატალოგის გამოსაყენებლად
+                საჭიროა JavaScript-ის ჩართვა.
+
+            </noscript>
+
+        </section>
+
+
+        <!-- =====================================
+             FIND YOUR WAY CTA
+        ====================================== -->
+
+        <section class="catalog-cta">
+
+            <div class="catalog-cta-left">
+
+                <p class="catalog-cta-eyebrow">
+
+                    NHF / YOUR NEXT ADVENTURE
+
+                </p>
+
+                <h2>
+
+                    <span>
+                        არ იცი საიდან
+                    </span>
+
+                    <span>
+                        დაიწყო?
+                    </span>
+
+                    <span class="accent-text">
+                        იპოვე შენი გზა.
+                    </span>
+
+                </h2>
+
+            </div>
+
+
+            <div class="catalog-cta-right">
+
+                <p>
+
+                    შეარჩიე შენთვის სასურველი
+                    მიმართულება და აღმოაჩინე
+                    ახალი შესაძლებლობები.
+
+                </p>
+
+                <a href="index.html#route-selector"
+                   class="button">
+
+                    მარშრუტის შერჩევა
+
+                    <span>↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer" id="footer">
+
+
+        <div class="footer-top">
+
+            <span lang="en">
+                NHF / NATIONAL HIKING FEDERATION
+            </span>
+
+            <span lang="en">
+                GEORGIA
+            </span>
+
+        </div>
+
+
+        <a href="membership.html"
+           class="footer-headline"
+           aria-label="გაწევრიანდი ფედერაციაში">
+
+            <span class="footer-headline-first" lang="en">
+
+                GET
+
+            </span>
+
+            <span class="footer-headline-second">
+
+                <span lang="en">
+                    OUT THERE.
+                </span>
+
+            </span>
+
+        </a>
+
+
+        <div class="footer-grid">
+
+
+            <!-- BRAND -->
+
+            <div class="footer-brand">
+
+                <a href="index.html"
+                   class="footer-logo-link">
+
+                    <img src="images/logo.png"
+                         alt="National Hiking Federation"
+                         class="footer-logo"
+                         loading="lazy">
+
+                </a>
+
+                <p class="footer-brand-ka">
+
+                    მოლაშქრეთა ეროვნული ფედერაცია
+
+                </p>
+
+                <p class="footer-brand-en" lang="en">
+
+                    NATIONAL HIKING FEDERATION
+
+                </p>
+
+            </div>
+
+
+            <!-- FEDERATION -->
+
+            <div class="footer-column">
+
+                <h3>ფედერაცია</h3>
+
+                <a href="federation.html">
+                    ჩვენ შესახებ
+                </a>
+
+                <a href="structure.html">
+                    სტრუქტურა
+                </a>
+
+                <a href="regions.html">
+                    რეგიონული შტაბები
+                </a>
+
+                <a href="clubs.html">
+                    კლუბები
+                </a>
+
+                <a href="membership.html">
+                    გაწევრიანება
+                </a>
+
+            </div>
+
+
+            <!-- EXPLORE -->
+
+            <div class="footer-column">
+
+                <h3>აღმოაჩინე</h3>
+
+                <a href="trails.html">
+                    ბილიკები
+                </a>
+
+                <a href="expeditions.html">
+                    ექსპედიციები
+                </a>
+
+                <a href="events.html">
+                    ღონისძიებები
+                </a>
+
+                <a href="education.html">
+                    განათლება და უსაფრთხოება
+                </a>
+
+                <a href="research.html">
+                    კვლევა
+                </a>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-column">
+
+                <h3>დაგვიკავშირდი</h3>
+
+                <a href="contact.html">
+                    საკონტაქტო ინფორმაცია ↗
+                </a>
+
+                <div class="footer-socials"
+                     aria-label="სოციალური ქსელები">
+
+                    <span class="social-link"
+                          title="Facebook">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path
+                                d="M14 21V13H17L17.5 9H14V7C14 5.8 14.5 5 16 5H18V1.5C17 1.2 16 1 14.5 1C11 1 9 3 9 7V9H6V13H9V21Z"
+                                fill="currentColor"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span class="social-link"
+                          title="Instagram">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="3" y="3"
+                                  width="18"
+                                  height="18"
+                                  rx="5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"/>
+
+                            <circle cx="12" cy="12"
+                                    r="4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"/>
+
+                            <circle cx="17.5"
+                                    cy="6.5"
+                                    r="1"
+                                    fill="currentColor"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span class="social-link"
+                          title="YouTube">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="2" y="5"
+                                  width="20"
+                                  height="14"
+                                  rx="4"
+                                  fill="currentColor"/>
+
+                            <path d="M10 9 L16 12 L10 15Z"
+                                  class="youtube-play"/>
+
+                        </svg>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p class="footer-copyright" lang="en">
+
+                © 2026 NATIONAL HIKING FEDERATION
+
+            </p>
+
+            <div class="footer-legal">
+
+                <a href="privacy.html">
+                    კონფიდენციალურობა
+                </a>
+
+                <a href="terms.html">
+                    გამოყენების პირობები
+                </a>
+
+            </div>
+
+            <a href="#page-top"
+               class="footer-back-top">
+
+                BACK TO TOP
+
+                <span>↑</span>
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="data/trails.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/effects.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,452 @@
+/* =============================
+   FEDERATION VARIABLES
+============================== */
+
+.federation-section {
+
+    /* SECTION */
+
+    --section-padding-x:
+        clamp(20px, 3vw, 60px);
+
+    --section-padding-y:
+        clamp(20px, 2vw, 40px);
+
+
+    /* MOTTO */
+
+    --motto-font-size:
+        clamp(35px, 8vw, 155px);
+
+    --motto-font-weight: 900;
+
+    --motto-letter-spacing: -0.035em;
+
+
+    /* HEADING */
+
+    --heading-font-size:
+        clamp(22px, 3.1vw, 60px);
+
+    --heading-font-weight: 900;
+
+    --heading-line-height: 1.02;
+
+
+    /* LOGO */
+
+    --emblem-size:
+        clamp(100px, 13vw, 250px);
+
+
+    /* DESCRIPTION */
+
+    --description-font-size:
+        clamp(14px, 1.15vw, 22px);
+
+    --description-line-height: 1.65;
+
+
+    /* GRID PROPORTIONS */
+
+    --heading-ratio: 46fr;
+
+    --emblem-ratio: 22fr;
+
+    --description-ratio: 32fr;
+
+
+    /* SPACING */
+
+    --information-gap:
+        clamp(15px, 2.5vw, 50px);
+
+    --information-height:
+        clamp(230px, 18vw, 350px);
+
+}
+
+
+/* =============================
+   FEDERATION SECTION
+============================== */
+
+.federation-section {
+
+    width: 100%;
+
+    padding:
+        var(--section-padding-y)
+        var(--section-padding-x);
+
+    background-color: var(--color-background);
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+}
+
+
+/* =============================
+   MAIN MOTTO
+============================== */
+
+.federation-motto {
+
+    width: 100%;
+
+    padding-bottom:
+        clamp(15px, 1.5vw, 30px);
+
+    border-bottom:
+        1px solid var(--color-dark);
+
+}
+
+
+/* =============================
+   MOTTO TEXT
+============================== */
+
+.federation-motto h2 {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: clamp(8px, 1.5vw, 30px);
+
+    font-family: var(--font-english);
+
+    font-size: var(--motto-font-size);
+
+    font-weight: var(--motto-font-weight);
+
+    letter-spacing: var(--motto-letter-spacing);
+
+    line-height: 0.95;
+
+}
+
+
+/* =============================
+   MOTTO WORDS
+============================== */
+
+.federation-motto h2 span {
+
+    white-space: nowrap;
+
+}
+
+.federation-motto .motto-accent {
+
+    color: var(--color-accent);
+
+}
+
+
+/* =============================
+   INFORMATION GRID
+============================== */
+
+.federation-grid {
+
+    width: 100%;
+
+    min-height: var(--information-height);
+
+    padding-top:
+        clamp(20px, 2vw, 40px);
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, var(--heading-ratio))
+
+        minmax(0, var(--emblem-ratio))
+
+        minmax(0, var(--description-ratio));
+
+    align-items: center;
+
+}
+
+
+/* =============================
+   LEFT HEADING
+============================== */
+
+.federation-heading {
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 100%;
+
+    padding-right: var(--information-gap);
+
+    display: flex;
+
+    align-items: center;
+
+    border-right:
+        1px solid var(--color-dark);
+
+}
+
+
+/* =============================
+   HEADING TEXT
+============================== */
+
+.federation-heading h3 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--heading-font-size);
+
+    font-weight: var(--heading-font-weight);
+
+    line-height: var(--heading-line-height);
+
+    letter-spacing: -0.025em;
+
+    text-align: left;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =============================
+   ACCENT TITLE
+============================== */
+
+.federation-heading .accent-text {
+
+    color: var(--color-accent);
+
+}
+
+
+/* =============================
+   CENTER EMBLEM
+============================== */
+
+.federation-emblem {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding:
+        10px
+        var(--information-gap);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+/* =============================
+   EMBLEM IMAGE
+============================== */
+
+.federation-emblem img {
+
+    width: 100%;
+
+    max-width: var(--emblem-size);
+
+    max-height: var(--emblem-size);
+
+    object-fit: contain;
+
+}
+
+
+/* =============================
+   RIGHT DESCRIPTION
+============================== */
+
+.federation-description {
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding-left:
+        clamp(5px, 1vw, 20px);
+
+}
+
+
+/* =============================
+   DESCRIPTION TEXT
+============================== */
+
+.federation-description p {
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--description-font-size);
+
+    font-weight: 400;
+
+    line-height: var(--description-line-height);
+
+    text-align: left;
+
+}
+
+
+/* =============================
+   SMALL DESKTOP
+============================== */
+
+@media (max-width: 1250px) {
+
+    .federation-section {
+
+        --heading-font-size:
+            clamp(22px, 3vw, 40px);
+
+        --information-gap: 20px;
+
+        --description-font-size: 15px;
+
+        --information-height: 220px;
+
+    }
+
+}
+
+
+/* =============================
+   TABLETS
+============================== */
+
+@media (max-width: 900px) {
+
+    .federation-section {
+
+        --heading-ratio: 58fr;
+
+        --emblem-ratio: 42fr;
+
+        --heading-font-size:
+            clamp(28px, 4.5vw, 45px);
+
+        --emblem-size: 170px;
+
+    }
+
+    .federation-grid {
+
+        grid-template-columns:
+
+            minmax(0, var(--heading-ratio))
+
+            minmax(0, var(--emblem-ratio));
+
+        row-gap: 25px;
+
+    }
+
+    .federation-description {
+
+        grid-column: 1 / -1;
+
+        padding: 20px 0 0;
+
+        border-top:
+            1px solid var(--color-dark);
+
+    }
+
+    .federation-description p {
+
+        font-size: 17px;
+
+    }
+
+}
+
+
+/* =============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+    .federation-section {
+
+        --section-padding-x: 15px;
+
+        --section-padding-y: 25px;
+
+        --motto-font-size:
+            clamp(20px, 7vw, 42px);
+
+        --heading-font-size:
+            clamp(24px, 6vw, 36px);
+
+        --emblem-size: 110px;
+
+        --information-gap: 10px;
+
+    }
+
+    .federation-motto h2 {
+
+        gap: 5px;
+
+        flex-wrap: wrap;
+
+        letter-spacing: -0.04em;
+
+    }
+
+    .federation-grid {
+
+        grid-template-columns:
+
+            minmax(0, 65fr)
+
+            minmax(0, 35fr);
+
+        row-gap: 20px;
+
+    }
+
+    .federation-heading {
+
+        padding-right: 10px;
+
+    }
+
+    .federation-description p {
+
+        font-size: 15px;
+
+        line-height: 1.5;
+
+    }
+
+}

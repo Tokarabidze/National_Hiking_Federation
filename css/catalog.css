@@ -1,0 +1,1013 @@
+/* ==========================================
+   NHF TRAIL CATALOG
+========================================== */
+
+.catalog-page {
+
+    /* DESIGN VARIABLES */
+
+    --catalog-padding:
+        clamp(20px, 4vw, 80px);
+
+    --catalog-heading-size:
+        clamp(65px, 12vw, 230px);
+
+    --catalog-card-title-size:
+        clamp(24px, 3vw, 56px);
+
+    --catalog-grid-gap:
+        clamp(18px, 2vw, 40px);
+
+    --catalog-image-ratio: 4 / 3;
+
+    --catalog-border: #c2c1b7;
+
+    --catalog-filter-height: 45px;
+
+    --catalog-columns: 3;
+
+    width: 100%;
+
+    background-color: var(--color-background);
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+}
+
+
+/* ==========================================
+   ACTIVE NAVIGATION
+========================================== */
+
+.navigation .catalog-active-link {
+
+    color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   CATALOG HERO
+========================================== */
+
+.catalog-hero {
+
+    width: 100%;
+
+    padding:
+
+        clamp(45px, 6vw, 115px)
+
+        var(--catalog-padding)
+
+        30px;
+
+}
+
+
+.catalog-eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-family: var(--font-english);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.catalog-square {
+
+    width: 9px;
+
+    height: 9px;
+
+    flex-shrink: 0;
+
+    background-color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   HUGE PAGE TITLE
+========================================== */
+
+.catalog-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-english);
+
+    font-size: var(--catalog-heading-size);
+
+    font-weight: 900;
+
+    letter-spacing: -0.045em;
+
+    line-height: 0.88;
+
+}
+
+
+.catalog-heading span {
+
+    display: block;
+
+}
+
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.catalog-introduction {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-top: 35px;
+
+}
+
+
+.catalog-introduction p {
+
+    max-width: 550px;
+
+    font-size: clamp(15px, 1.2vw, 23px);
+
+    line-height: 1.5;
+
+}
+
+
+.catalog-edition {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    line-height: 1.5;
+
+    text-align: right;
+
+}
+
+
+/* ==========================================
+   CATALOG CONTENT
+========================================== */
+
+.catalog-content {
+
+    width: 100%;
+
+    padding:
+
+        0
+
+        var(--catalog-padding)
+
+        clamp(50px, 6vw, 120px);
+
+}
+
+
+/* ==========================================
+   CATEGORY FILTER BAR
+========================================== */
+
+.catalog-filter-bar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--catalog-border);
+
+}
+
+
+.catalog-categories {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+
+.category-button {
+
+    min-height: 42px;
+
+    padding: 10px 18px;
+
+    border: 1px solid var(--catalog-border);
+
+    border-radius: 0;
+
+    background-color: transparent;
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition:
+
+        background-color 0.2s,
+
+        color 0.2s;
+
+}
+
+
+.category-button.active,
+
+.category-button:hover {
+
+    background-color: var(--color-dark);
+
+    border-color: var(--color-dark);
+
+    color: var(--color-background);
+
+}
+
+
+.catalog-count {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* ==========================================
+   DETAILED FILTERS
+========================================== */
+
+.catalog-filters {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.5fr)
+
+        repeat(4, minmax(0, 1fr))
+
+        auto;
+
+    align-items: end;
+
+    gap: 12px;
+
+    padding-bottom: 25px;
+
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid var(--catalog-border);
+
+}
+
+
+.catalog-filter {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.catalog-filter label {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.catalog-filter input,
+
+.catalog-filter select {
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: var(--catalog-filter-height);
+
+    padding: 10px;
+
+    background-color: transparent;
+
+    border: 1px solid var(--catalog-border);
+
+    border-radius: 0;
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+    font-size: 13px;
+
+}
+
+
+.catalog-filter select {
+
+    cursor: pointer;
+
+}
+
+
+.catalog-filter option {
+
+    background-color: var(--color-background);
+
+    color: var(--color-dark);
+
+}
+
+
+.catalog-filter input:focus,
+
+.catalog-filter select:focus {
+
+    outline: 1px solid var(--color-accent);
+
+    border-color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   RESET BUTTON
+========================================== */
+
+.catalog-reset {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    height: var(--catalog-filter-height);
+
+    padding: 10px 15px;
+
+    border: 1px solid var(--color-dark);
+
+    border-radius: 0;
+
+    background-color: transparent;
+
+    color: var(--color-dark);
+
+    font-size: 13px;
+
+}
+
+
+.catalog-reset span {
+
+    font-size: 20px;
+
+}
+
+
+.catalog-reset:hover {
+
+    background-color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   TRAIL GRID
+========================================== */
+
+.catalog-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(var(--catalog-columns), minmax(0, 1fr));
+
+    gap: var(--catalog-grid-gap);
+
+    align-items: stretch;
+
+}
+
+
+/* ==========================================
+   TRAIL CARD
+========================================== */
+
+.catalog-card {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    text-decoration: none;
+
+    color: var(--color-dark);
+
+}
+
+
+/* ==========================================
+   CARD IMAGE
+========================================== */
+
+.catalog-image-wrapper {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: var(--catalog-image-ratio);
+
+    overflow: hidden;
+
+    background-color: #343c32;
+
+}
+
+
+.catalog-card-image {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+
+}
+
+
+.catalog-card:hover .catalog-card-image {
+
+    transform: scale(1.06);
+
+}
+
+
+/* ==========================================
+   LARGE IMAGE NUMBER
+========================================== */
+
+.catalog-card-number {
+
+    position: absolute;
+
+    top: 10px;
+
+    left: 15px;
+
+    font-family: var(--font-english);
+
+    font-size: clamp(36px, 5vw, 90px);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    color: var(--color-white);
+
+    text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+
+}
+
+
+/* ==========================================
+   IMAGE CATEGORY LABEL
+========================================== */
+
+.catalog-card-category {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    padding: 6px 10px;
+
+    background-color: rgba(23,25,22,0.85);
+
+    color: var(--color-white);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   CARD STATISTICS
+========================================== */
+
+.catalog-card-stats {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--catalog-border);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   CARD TEXT
+========================================== */
+
+.catalog-card-body {
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding-top: 20px;
+
+}
+
+
+.catalog-card-title {
+
+    font-size: var(--catalog-card-title-size);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    letter-spacing: -0.025em;
+
+    overflow-wrap: break-word;
+
+    transition: color 0.25s;
+
+}
+
+
+.catalog-card:hover .catalog-card-title {
+
+    color: var(--color-accent);
+
+}
+
+
+.catalog-card-description {
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    color: #454640;
+
+}
+
+
+/* ==========================================
+   CARD BOTTOM
+========================================== */
+
+.catalog-card-bottom {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: auto;
+
+    padding: 18px 0;
+
+    border-top: 1px solid var(--catalog-border);
+
+}
+
+
+.catalog-card-region {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.catalog-card-details {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.catalog-card-details span {
+
+    font-size: 22px;
+
+    transition: transform 0.25s;
+
+}
+
+
+.catalog-card:hover .catalog-card-details span {
+
+    transform: translate(3px, -3px);
+
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.catalog-empty {
+
+    min-height: 300px;
+
+    padding: 50px 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    text-align: center;
+
+    border: 1px solid var(--catalog-border);
+
+}
+
+
+.catalog-empty[hidden] {
+
+    display: none;
+
+}
+
+
+.catalog-empty h2 {
+
+    font-size: clamp(25px, 4vw, 60px);
+
+    font-weight: 900;
+
+}
+
+
+/* ==========================================
+   DARK CTA SECTION
+========================================== */
+
+.catalog-cta {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 65fr)
+
+        minmax(0, 35fr);
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding:
+
+        clamp(40px, 5vw, 100px)
+
+        var(--catalog-padding);
+
+    background-color: var(--color-dark);
+
+    color: var(--color-background);
+
+}
+
+
+.catalog-cta-eyebrow {
+
+    margin-bottom: 20px;
+
+    color: var(--color-accent);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+.catalog-cta h2 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-size: clamp(35px, 5vw, 95px);
+
+    font-weight: 900;
+
+    line-height: 0.98;
+
+}
+
+
+.catalog-cta-right {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 25px;
+
+}
+
+
+.catalog-cta-right p {
+
+    max-width: 350px;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .catalog-filters {
+
+        grid-template-columns:
+
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 950px) {
+
+    .catalog-page {
+
+        --catalog-columns: 2;
+
+        --catalog-padding: 25px;
+
+        --catalog-heading-size: 12vw;
+
+        --catalog-card-title-size: 30px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .catalog-page {
+
+        --catalog-padding: 15px;
+
+        --catalog-columns: 1;
+
+        --catalog-heading-size: 12.5vw;
+
+        --catalog-card-title-size: 30px;
+
+        --catalog-grid-gap: 40px;
+
+    }
+
+
+    .catalog-hero {
+
+        padding-top: 40px;
+
+    }
+
+
+    .catalog-eyebrow {
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+
+    }
+
+
+    .catalog-introduction {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        margin-top: 25px;
+
+    }
+
+
+    .catalog-edition {
+
+        display: none;
+
+    }
+
+
+    .catalog-filters {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+
+    }
+
+
+    .catalog-filter:first-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    .catalog-reset {
+
+        grid-column: 1 / -1;
+
+    }
+
+
+    .category-button {
+
+        padding: 8px 12px;
+
+        font-size: 12px;
+
+    }
+
+
+    .catalog-cta {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+    }
+
+
+    .catalog-card-description {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .catalog-card-image,
+
+    .catalog-card-title,
+
+    .catalog-card-details span {
+
+        transition: none;
+
+    }
+
+    .catalog-card:hover .catalog-card-image,
+
+    .catalog-card:hover .catalog-card-details span {
+
+        transform: none;
+
+    }
+
+}

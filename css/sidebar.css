@@ -1,0 +1,307 @@
+/* =========================
+   SIDEBAR VARIABLES
+========================= */
+
+.sidebar {
+
+    --user-name-size:
+
+        clamp(12px, 1.05vw, 21px);
+
+    --user-info-size:
+
+        clamp(9px, 0.75vw, 15px);
+
+    --category-font-size:
+
+        clamp(12px, 1.05vw, 21px);
+
+    --category-number-size:
+
+        clamp(12px, 1.1vw, 22px);
+
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+
+    position: static;
+
+    width: 100%;
+
+    min-width: 0;
+
+    padding: var(--sidebar-padding);
+
+    display: flex;
+
+    flex-direction: column;
+
+    background-color: var(--white-color);
+
+    border-right:
+
+        var(--border-width)
+        solid
+        var(--line-color);
+
+}
+
+
+/* =========================
+   USER PANEL
+========================= */
+
+.user-panel {
+
+    width: 100%;
+
+    padding-bottom: 15px;
+
+}
+
+
+/* =========================
+   USER ICON
+========================= */
+
+.user-icon {
+
+    width: 100%;
+
+    height: clamp(35px, 4vw, 80px);
+
+    margin-bottom: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+}
+
+.user-icon svg {
+
+    width: clamp(35px, 4vw, 75px);
+
+    height: 100%;
+
+}
+
+
+/* =========================
+   USER NAME
+========================= */
+
+.user-name {
+
+    font-size: var(--user-name-size);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================
+   USER INFORMATION
+========================= */
+
+.user-club,
+.user-id {
+
+    margin-top: 4px;
+
+    font-size: var(--user-info-size);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+}
+
+
+/* =========================
+   SMALL FEDERATION BRAND
+========================= */
+
+.sidebar-brand {
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin-top: clamp(10px, 2vw, 40px);
+
+    margin-bottom: 10px;
+
+    font-size: clamp(10px, 0.95vw, 19px);
+
+    font-weight: 700;
+
+    line-height: 1.05;
+
+    color: var(--accent-color);
+
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.sidebar-nav {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+/* =========================
+   CATEGORY LINK
+========================= */
+
+.sidebar-nav a {
+
+    width: 100%;
+
+    padding: clamp(7px, 0.9vw, 18px) 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    border-bottom:
+
+        var(--border-width)
+        solid
+        var(--line-color);
+
+    transition: color 0.2s ease;
+
+}
+
+
+/* =========================
+   CATEGORY NUMBER
+========================= */
+
+.category-number {
+
+    font-size: var(--category-number-size);
+
+    font-weight: 700;
+
+    line-height: 1;
+
+}
+
+
+/* =========================
+   CATEGORY NAME
+========================= */
+
+.category-name {
+
+    font-size: var(--category-font-size);
+
+    font-weight: 700;
+
+    line-height: 1.15;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.sidebar-nav a:hover {
+
+    color: var(--accent-color);
+
+}
+
+
+/* =========================
+   SMALL PLACEHOLDER BLOCKS
+========================= */
+
+.sidebar-small-blocks {
+
+    margin-top: clamp(15px, 2vw, 40px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: clamp(12px, 1.6vw, 30px);
+
+}
+
+.sidebar-small-blocks div {
+
+    width: 60%;
+
+    height: clamp(5px, 0.65vw, 12px);
+
+    background-color: var(--light-color);
+
+}
+
+.sidebar-small-blocks div:last-child {
+
+    width: 90%;
+
+}
+
+
+/* =========================
+   ADDITIONAL SIDEBAR BLOCKS
+========================= */
+
+.sidebar-extra {
+
+    width: 100%;
+
+    margin-top: clamp(25px, 5vw, 100px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: clamp(30px, 5vw, 100px);
+
+}
+
+.sidebar-placeholder {
+
+    width: 100%;
+
+    height: clamp(60px, 7vw, 140px);
+
+    background-color: var(--light-color);
+
+}
+
+.sidebar-placeholder.orange {
+
+    height: clamp(80px, 9vw, 180px);
+
+    background-color: var(--accent-color);
+
+}

@@ -1,0 +1,541 @@
+/* =============================
+   FEATURED ROUTES VARIABLES
+============================== */
+
+.featured-section {
+
+    /* SECTION SPACING */
+
+    --featured-padding-x:
+        clamp(20px, 3vw, 60px);
+
+    --featured-padding-y:
+        clamp(25px, 3vw, 60px);
+
+    --featured-grid-gap:
+        clamp(12px, 1.4vw, 28px);
+
+
+    /* TYPOGRAPHY */
+
+    --featured-heading-size:
+        clamp(30px, 5vw, 96px);
+
+    --featured-card-title-size:
+        clamp(20px, 2.1vw, 40px);
+
+    --featured-meta-size:
+        clamp(12px, 0.95vw, 18px);
+
+
+    /* CARD DIMENSIONS */
+
+    --featured-image-ratio: 4 / 3;
+
+    --featured-card-padding:
+        clamp(12px, 1.2vw, 24px);
+
+    --featured-profile-height:
+        clamp(50px, 5vw, 95px);
+
+
+    /* CARD BORDERS */
+
+    --featured-border-width: 1px;
+
+    --featured-border-color: #171916;
+
+
+    /* HOVER EFFECT */
+
+    --featured-image-zoom: 1.06;
+
+    --featured-transition: 0.45s;
+
+}
+
+
+/* =============================
+   MAIN FEATURED SECTION
+============================== */
+
+.featured-section {
+
+    width: 100%;
+
+    padding:
+        var(--featured-padding-y)
+        var(--featured-padding-x);
+
+    background-color: var(--color-background);
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+}
+
+
+/* =============================
+   SECTION HEADER
+============================== */
+
+.featured-header {
+
+    width: 100%;
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+}
+
+
+/* =============================
+   SMALL ENGLISH LABEL
+============================== */
+
+.featured-eyebrow {
+
+    font-family: var(--font-english);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: var(--color-accent);
+
+}
+
+
+/* =============================
+   MAIN SECTION TITLE
+============================== */
+
+.featured-heading {
+
+    width: 100%;
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--featured-heading-size);
+
+    font-weight: 900;
+
+    line-height: 0.98;
+
+    letter-spacing: -0.025em;
+
+    text-align: left;
+
+    color: var(--color-dark);
+
+}
+
+
+/* =============================
+   THREE COLUMN GRID
+============================== */
+
+.featured-grid {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: var(--featured-grid-gap);
+
+}
+
+
+/* =============================
+   ROUTE CARD
+============================== */
+
+.featured-card {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    border:
+        var(--featured-border-width)
+        solid
+        var(--featured-border-color);
+
+    border-radius: 0;
+
+    overflow: hidden;
+
+    background-color: var(--color-background);
+
+    color: var(--color-dark);
+
+    text-decoration: none;
+
+}
+
+
+/* =============================
+   IMAGE CONTAINER
+============================== */
+
+.featured-image-container {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: var(--featured-image-ratio);
+
+    overflow: hidden;
+
+    background-color: #343c32;
+
+    border-bottom: 1px solid var(--featured-border-color);
+
+}
+
+
+/* =============================
+   ROUTE IMAGE
+============================== */
+
+.featured-image {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition:
+        transform var(--featured-transition) ease;
+
+}
+
+
+/* =============================
+   CARD CONTENT
+============================== */
+
+.featured-card-content {
+
+    width: 100%;
+
+    flex: 1;
+
+    padding: var(--featured-card-padding);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+
+/* =============================
+   CARD TITLE
+============================== */
+
+.featured-card-title {
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--featured-card-title-size);
+
+    font-weight: 900;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.02em;
+
+    text-align: left;
+
+    overflow-wrap: break-word;
+
+    transition:
+        color var(--featured-transition) ease;
+
+}
+
+
+/* =============================
+   CARD METADATA
+============================== */
+
+.featured-card-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    font-family: var(--font-georgian);
+
+    font-size: var(--featured-meta-size);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+}
+
+
+/* =============================
+   META SEPARATOR
+============================== */
+
+.meta-dot {
+
+    width: 4px;
+
+    height: 4px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background-color: var(--color-dark);
+
+}
+
+
+/* =============================
+   PROFILE CONTAINER
+============================== */
+
+.featured-profile {
+
+    width: 100%;
+
+    margin-top: auto;
+
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(23, 25, 22, 0.30);
+
+}
+
+
+/* =============================
+   PROFILE SVG
+============================== */
+
+.featured-profile svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: var(--featured-profile-height);
+
+}
+
+
+/* =============================
+   PROFILE LINE
+============================== */
+
+.profile-line {
+
+    fill: none;
+
+    stroke: var(--color-dark);
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    vector-effect: non-scaling-stroke;
+
+    transition:
+        stroke var(--featured-transition) ease;
+
+}
+
+
+/* =============================
+   START / END POINTS
+============================== */
+
+.profile-point {
+
+    fill: var(--color-accent);
+
+}
+
+
+/* =============================
+   HOVER EFFECTS
+============================== */
+
+.featured-card:hover .featured-image {
+
+    transform: scale(var(--featured-image-zoom));
+
+}
+
+.featured-card:hover .featured-card-title {
+
+    color: var(--color-accent);
+
+}
+
+.featured-card:hover .profile-line {
+
+    stroke: var(--color-accent);
+
+}
+
+
+/* =============================
+   KEYBOARD FOCUS
+============================== */
+
+.featured-card:focus-visible {
+
+    outline: 3px solid var(--color-accent);
+
+    outline-offset: 4px;
+
+}
+
+
+/* =============================
+   SMALLER DESKTOP
+============================== */
+
+@media (max-width: 1250px) {
+
+    .featured-section {
+
+        --featured-grid-gap: 15px;
+
+        --featured-card-padding: 15px;
+
+        --featured-card-title-size:
+            clamp(20px, 2vw, 30px);
+
+    }
+
+}
+
+
+/* =============================
+   TABLET
+============================== */
+
+@media (max-width: 900px) {
+
+    .featured-section {
+
+        --featured-padding-x: 25px;
+
+        --featured-grid-gap: 12px;
+
+        --featured-card-padding: 12px;
+
+        --featured-card-title-size: 20px;
+
+        --featured-meta-size: 12px;
+
+        --featured-heading-size:
+            clamp(30px, 5.5vw, 55px);
+
+    }
+
+}
+
+
+/* =============================
+   MOBILE
+============================== */
+
+@media (max-width: 650px) {
+
+    .featured-section {
+
+        --featured-padding-x: 15px;
+
+        --featured-padding-y: 25px;
+
+        --featured-grid-gap: 20px;
+
+        --featured-card-padding: 15px;
+
+        --featured-image-ratio: 16 / 10;
+
+        --featured-card-title-size: 26px;
+
+        --featured-heading-size:
+            clamp(28px, 7vw, 42px);
+
+        --featured-profile-height: 65px;
+
+    }
+
+    .featured-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .featured-eyebrow {
+
+        font-size: 11px;
+
+        letter-spacing: 2px;
+
+    }
+
+}
+
+
+/* =============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .featured-image,
+    .featured-card-title,
+    .profile-line {
+
+        transition: none;
+
+    }
+
+    .featured-card:hover .featured-image {
+
+        transform: none;
+
+    }
+
+}

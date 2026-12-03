@@ -6,6 +6,8 @@ const translations = {
 
     ka: {
 
+        federationName: "მოლაშქრეთა ეროვნული ფედერაცია",
+
         federation: "ფედერაცია",
         trails: "ბილიკები",
         clubs: "კლუბები",
@@ -20,6 +22,8 @@ const translations = {
 
     en: {
 
+        federationName: "National Hiking Federation",
+
         federation: "Federation",
         trails: "Trails",
         clubs: "Clubs",
@@ -33,6 +37,8 @@ const translations = {
     },
 
     ru: {
+
+        federationName: "Национальная федерация пешего туризма",
 
         federation: "Федерация",
         trails: "Маршруты",

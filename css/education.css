@@ -1,0 +1,1283 @@
+/* ==========================================
+   NHF EDUCATION / FIELD GUIDE
+========================================== */
+
+.education-page {
+
+    /* DESIGN VARIABLES */
+
+    --edu-padding:
+        clamp(20px, 4vw, 80px);
+
+    --edu-section-padding:
+        clamp(35px, 5vw, 100px);
+
+    --edu-hero-font:
+        clamp(40px, 11vw, 210px);
+
+    --edu-heading-font:
+        clamp(35px, 6vw, 115px);
+
+    --edu-border: #bcbeb2;
+
+    --edu-left-width: 38fr;
+
+    --edu-right-width: 62fr;
+
+    --edu-checklist-height: 65px;
+
+    --edu-checkbox-size: 23px;
+
+    --edu-gap:
+        clamp(25px, 5vw, 90px);
+
+    width: 100%;
+
+    background: var(--color-background);
+
+    color: var(--color-dark);
+
+    font-family: var(--font-georgian);
+
+}
+
+.education-page [hidden] {
+
+    display: none !important;
+
+}
+
+.navigation .education-active-link {
+
+    color: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.education-hero {
+
+    padding:
+
+        var(--edu-section-padding)
+
+        var(--edu-padding)
+
+        35px;
+
+}
+
+.education-eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    font-family: var(--font-english);
+
+}
+
+.education-square {
+
+    width: 9px;
+
+    height: 9px;
+
+    background: var(--color-accent);
+
+}
+
+.education-hero-title {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-english);
+
+    font-size: var(--edu-hero-font);
+
+    font-weight: 900;
+
+    line-height: 0.9;
+
+    letter-spacing: -0.045em;
+
+}
+
+.education-hero-bottom {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-top: 35px;
+
+}
+
+.education-hero-bottom p {
+
+    max-width: 600px;
+
+    font-size: clamp(15px, 1.3vw, 24px);
+
+    line-height: 1.6;
+
+}
+
+.education-hero-bottom > span {
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   SECTION NAVIGATION
+========================================== */
+
+.education-navigation {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    margin: 0 var(--edu-padding);
+
+    border-top: 1px solid var(--color-dark);
+
+    border-bottom: 1px solid var(--color-dark);
+
+}
+
+.education-navigation a {
+
+    padding: 18px 15px;
+
+    border-right: 1px solid var(--edu-border);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    transition: background-color 0.2s;
+
+}
+
+.education-navigation a:last-child {
+
+    border-right: none;
+
+}
+
+.education-navigation a:hover {
+
+    background: var(--color-accent);
+
+}
+
+
+/* ==========================================
+   EQUIPMENT SECTION
+========================================== */
+
+.equipment-section {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, var(--edu-left-width))
+
+        minmax(0, var(--edu-right-width));
+
+    align-items: start;
+
+    gap: var(--edu-gap);
+
+    padding:
+
+        var(--edu-section-padding)
+
+        var(--edu-padding);
+
+}
+
+.equipment-introduction {
+
+    min-width: 0;
+
+}
+
+.equipment-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-english);
+
+    font-size: var(--edu-heading-font);
+
+    font-weight: 900;
+
+    line-height: 0.9;
+
+    letter-spacing: -0.035em;
+
+}
+
+.equipment-description {
+
+    max-width: 350px;
+
+    margin-top: 25px;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   EQUIPMENT PROGRESS
+========================================== */
+
+.equipment-progress {
+
+    margin: 35px 0 20px;
+
+}
+
+.equipment-progress strong {
+
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-family: var(--font-english);
+
+    font-size: clamp(45px, 7vw, 130px);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+}
+
+.equipment-progress-track {
+
+    height: 6px;
+
+    width: 100%;
+
+    background: #cecec3;
+
+    overflow: hidden;
+
+}
+
+#equipmentProgressBar {
+
+    width: 0;
+
+    height: 100%;
+
+    background: var(--color-accent);
+
+    transition: width 0.3s ease;
+
+}
+
+#equipmentCount {
+
+    margin-top: 10px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.equipment-reset {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 12px 16px;
+
+    border: 1px solid var(--color-dark);
+
+    border-radius: 0;
+
+    background: transparent;
+
+    color: var(--color-dark);
+
+    font-size: 14px;
+
+}
+
+.equipment-reset:hover {
+
+    background: var(--color-accent);
+
+}
+
+.equipment-reset span {
+
+    font-size: 22px;
+
+}
+
+.equipment-storage-note {
+
+    margin-top: 15px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: #55584f;
+
+}
+
+
+/* ==========================================
+   CHECKLIST GROUPS
+========================================== */
+
+.equipment-list {
+
+    min-width: 0;
+
+}
+
+.equipment-group {
+
+    margin-bottom: 30px;
+
+}
+
+.equipment-group:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.equipment-group-title {
+
+    padding: 15px 0;
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    border-bottom: 1px solid var(--color-dark);
+
+}
+
+.equipment-item {
+
+    min-height: var(--edu-checklist-height);
+
+    padding: 15px 0;
+
+    display: grid;
+
+    grid-template-columns:
+
+        35px
+
+        minmax(0, 1fr)
+
+        var(--edu-checkbox-size);
+
+    align-items: center;
+
+    gap: 15px;
+
+    cursor: pointer;
+
+    border-bottom: 1px solid var(--edu-border);
+
+    transition: background-color 0.2s;
+
+}
+
+.equipment-item:hover {
+
+    background: rgba(23, 25, 22, 0.04);
+
+}
+
+.equipment-item-number {
+
+    font-size: 12px;
+
+    color: #66685f;
+
+}
+
+.equipment-item-name {
+
+    font-size: clamp(15px, 1.5vw, 25px);
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+}
+
+.equipment-item input {
+
+    width: var(--edu-checkbox-size);
+
+    height: var(--edu-checkbox-size);
+
+    accent-color: var(--color-accent);
+
+    cursor: pointer;
+
+}
+
+.equipment-item.is-checked .equipment-item-name {
+
+    color: #777970;
+
+    text-decoration: line-through;
+
+}
+
+.equipment-item.is-checked {
+
+    background: rgba(255, 77, 33, 0.045);
+
+}
+
+
+/* ==========================================
+   SAVED TRAILS
+========================================== */
+
+.saved-trails-section {
+
+    background: var(--color-dark);
+
+    color: var(--color-background);
+
+    padding:
+
+        var(--edu-section-padding)
+
+        var(--edu-padding);
+
+}
+
+.saved-trails-header {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 65fr)
+
+        minmax(0, 35fr);
+
+    align-items: end;
+
+    gap: 35px;
+
+    padding-bottom: 30px;
+
+    border-bottom: 1px solid #484b42;
+
+}
+
+.saved-trails-header .education-eyebrow {
+
+    color: var(--color-accent);
+
+}
+
+.saved-trails-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-english);
+
+    font-size: clamp(35px, 7vw, 135px);
+
+    font-weight: 900;
+
+    line-height: 0.9;
+
+    letter-spacing: -0.035em;
+
+}
+
+.saved-trails-description {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.saved-trails-description p {
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+}
+
+.saved-trails-description strong {
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   SAVED TRAIL CARDS
+========================================== */
+
+.saved-trails-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-top: 30px;
+
+}
+
+.saved-trail-card {
+
+    min-width: 0;
+
+    border: 1px solid #484b42;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.saved-trail-image {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+}
+
+.saved-trail-content {
+
+    flex: 1;
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+.saved-trail-content h3 {
+
+    font-size: clamp(20px, 2vw, 38px);
+
+    font-weight: 900;
+
+}
+
+.saved-trail-content p {
+
+    font-size: 13px;
+
+    color: #bcbeb2;
+
+}
+
+.saved-trail-actions {
+
+    margin-top: auto;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #484b42;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.saved-trail-link {
+
+    color: var(--color-accent);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+.saved-trail-remove {
+
+    padding: 7px 10px;
+
+    background: transparent;
+
+    color: var(--color-background);
+
+    border: 1px solid #777970;
+
+    border-radius: 0;
+
+    font-size: 12px;
+
+}
+
+.saved-trail-remove:hover {
+
+    background: var(--color-background);
+
+    color: var(--color-dark);
+
+}
+
+
+/* ==========================================
+   EMPTY SAVED STATE
+========================================== */
+
+.saved-trails-empty {
+
+    min-height: 200px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 30px 0;
+
+}
+
+.saved-trails-empty h3 {
+
+    font-size: clamp(22px, 3vw, 45px);
+
+    font-weight: 900;
+
+}
+
+.saved-trails-empty p {
+
+    color: #bcbeb2;
+
+    font-size: 15px;
+
+}
+
+.saved-trails-status {
+
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    color: #bcbeb2;
+
+}
+
+
+/* ==========================================
+   SAFETY SECTION
+========================================== */
+
+.safety-section {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 42fr)
+
+        minmax(0, 58fr);
+
+    border-bottom: 1px solid var(--edu-border);
+
+}
+
+.safety-image {
+
+    position: relative;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+    background: var(--color-dark);
+
+}
+
+.safety-image img {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.safety-image-label {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 20px;
+
+    padding: 12px;
+
+    background: var(--color-dark);
+
+    color: var(--color-background);
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+}
+
+.safety-content {
+
+    min-width: 0;
+
+    padding:
+
+        var(--edu-section-padding)
+
+        var(--edu-padding);
+
+}
+
+.safety-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-size: clamp(28px, 3.5vw, 67px);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    overflow-wrap: break-word;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* ==========================================
+   SAFETY ACCORDION
+========================================== */
+
+.education-accordion details {
+
+    border-top: 1px solid var(--edu-border);
+
+}
+
+.education-accordion details:last-child {
+
+    border-bottom: 1px solid var(--edu-border);
+
+}
+
+.education-accordion summary {
+
+    display: grid;
+
+    grid-template-columns:
+
+        30px
+
+        minmax(0, 1fr)
+
+        25px;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 20px 0;
+
+    font-size: clamp(15px, 1.4vw, 24px);
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    list-style: none;
+
+}
+
+.education-accordion summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.education-accordion summary::after {
+
+    content: "+";
+
+    font-size: 25px;
+
+    font-weight: 400;
+
+}
+
+.education-accordion details[open] summary::after {
+
+    content: "−";
+
+}
+
+.education-accordion details[open] summary {
+
+    color: var(--color-accent);
+
+}
+
+.accordion-number {
+
+    color: var(--color-accent);
+
+    font-size: 12px;
+
+}
+
+.accordion-content {
+
+    padding: 0 15px 25px 42px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+.accordion-content p {
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   ENVIRONMENT SECTION
+========================================== */
+
+.environment-section {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 40fr)
+
+        minmax(0, 60fr);
+
+    align-items: start;
+
+    gap: var(--edu-gap);
+
+    padding:
+
+        var(--edu-section-padding)
+
+        var(--edu-padding);
+
+}
+
+.environment-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-family: var(--font-english);
+
+    font-size: clamp(40px, 6vw, 115px);
+
+    font-weight: 900;
+
+    line-height: 0.9;
+
+    letter-spacing: -0.035em;
+
+}
+
+.environment-introduction > p:last-child {
+
+    margin-top: 25px;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    max-width: 450px;
+
+}
+
+.environment-rule {
+
+    display: grid;
+
+    grid-template-columns:
+
+        45px minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px 0;
+
+    border-top: 1px solid var(--edu-border);
+
+}
+
+.environment-rule:last-child {
+
+    border-bottom: 1px solid var(--edu-border);
+
+}
+
+.environment-rule > span {
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+    color: var(--color-accent);
+
+}
+
+.environment-rule h3 {
+
+    font-size: clamp(18px, 2vw, 35px);
+
+    line-height: 1.2;
+
+    font-weight: 900;
+
+}
+
+
+/* ==========================================
+   EDUCATION CTA
+========================================== */
+
+.education-cta {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    padding:
+
+        var(--edu-section-padding)
+
+        var(--edu-padding);
+
+    background: var(--color-dark);
+
+    color: var(--color-background);
+
+}
+
+.education-cta h2 {
+
+    display: flex;
+
+    flex-direction: column;
+
+    font-size: clamp(30px, 5vw, 95px);
+
+    font-weight: 900;
+
+    line-height: 1;
+
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .education-page {
+
+        --edu-padding: 25px;
+
+        --edu-gap: 25px;
+
+        --edu-hero-font: 11vw;
+
+        --edu-heading-font: 6.5vw;
+
+    }
+
+    .saved-trails-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .safety-section {
+
+        grid-template-columns:
+
+            minmax(0, 35fr)
+
+            minmax(0, 65fr);
+
+    }
+
+}
+
+
+/* ==========================================
+   SMALL TABLET / MOBILE
+========================================== */
+
+@media (max-width: 750px) {
+
+    .education-page {
+
+        --edu-padding: 20px;
+
+        --edu-section-padding: 40px;
+
+        --edu-heading-font:
+            clamp(45px, 11vw, 80px);
+
+    }
+
+    .education-navigation {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .education-navigation a {
+
+        font-size: 12px;
+
+        padding: 15px 8px;
+
+    }
+
+    .education-navigation a:nth-child(2) {
+
+        border-right: none;
+
+    }
+
+    .education-navigation a:nth-child(-n+2) {
+
+        border-bottom: 1px solid var(--edu-border);
+
+    }
+
+    .equipment-section,
+
+    .saved-trails-header,
+
+    .safety-section,
+
+    .environment-section {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .equipment-introduction {
+
+        padding-bottom: 20px;
+
+    }
+
+    .safety-image {
+
+        min-height: 320px;
+
+    }
+
+    .education-hero-bottom {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .education-page {
+
+        --edu-padding: 15px;
+
+        --edu-hero-font: 10.8vw;
+
+        --edu-checkbox-size: 22px;
+
+        --edu-checklist-height: 60px;
+
+    }
+
+    .education-eyebrow {
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .saved-trails-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .equipment-item {
+
+        grid-template-columns:
+
+            25px
+
+            minmax(0, 1fr)
+
+            var(--edu-checkbox-size);
+
+        gap: 10px;
+
+    }
+
+    .safety-heading {
+
+        font-size: clamp(27px, 7vw, 42px);
+
+    }
+
+    .environment-heading {
+
+        font-size: 12vw;
+
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #equipmentProgressBar,
+
+    .equipment-item,
+
+    .education-navigation a {
+
+        transition: none;
+
+    }
+
+}

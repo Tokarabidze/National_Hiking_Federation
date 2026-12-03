@@ -1,380 +1,194 @@
-/* =========================
-   HTML ELEMENTS
-========================= */
+/* ==========================================
+   NATIONAL HIKING FEDERATION
+   MAIN JAVASCRIPT
+========================================== */
 
-const languageButton =
-    document.getElementById("languageButton");
+document.addEventListener("DOMContentLoaded", () => {
 
-const languageMenu =
-    document.getElementById("languageMenu");
 
-const currentLanguage =
-    document.getElementById("currentLanguage");
+    /* ==========================================
+       REDUCED MOTION
+    ========================================== */
 
-const languageOptions =
-    document.querySelectorAll("[data-lang]");
-
-const searchInput =
-    document.getElementById("searchInput");
-
-const searchForm =
-    document.getElementById("searchForm");
-
-const searchResults =
-    document.getElementById("searchResults");
-
-const mobileMenuButton =
-    document.getElementById("mobileMenuButton");
-
-const headerNav =
-    document.getElementById("headerNav");
-
-
-let activeLanguage = "ka";
-
-
-/* =========================
-   CHANGE LANGUAGE
-========================= */
-
-function changeLanguage(language) {
-
-    if (!translations[language]) {
-
-        language = "ka";
-
-    }
-
-    activeLanguage = language;
-
-    const dictionary = translations[language];
-
-
-    // Translate text
-
-    document.querySelectorAll("[data-i18n]")
-        .forEach(element => {
-
-            const key = element.dataset.i18n;
-
-            if (dictionary[key]) {
-
-                element.textContent = dictionary[key];
-
-            }
-
-        });
-
-
-    // Translate input placeholders
-
-    document.querySelectorAll("[data-i18n-placeholder]")
-        .forEach(element => {
-
-            const key = element.dataset.i18nPlaceholder;
-
-            if (dictionary[key]) {
-
-                element.placeholder = dictionary[key];
-
-            }
-
-        });
-
-
-    // Translate accessible labels
-
-    document.querySelectorAll("[data-i18n-aria]")
-        .forEach(element => {
-
-            const key = element.dataset.i18nAria;
-
-            if (dictionary[key]) {
-
-                element.setAttribute(
-                    "aria-label",
-                    dictionary[key]
-                );
-
-            }
-
-        });
-
-
-    // Update language
-
-    document.documentElement.lang = language;
-
-    currentLanguage.textContent =
-        language.toUpperCase();
-
-
-    // Save language
-
-    try {
-
-        localStorage.setItem("nhfLanguage", language);
-
-    } catch (error) {
-
-        console.log("Language storage unavailable");
-
-    }
-
-
-    // Highlight active language
-
-    languageOptions.forEach(option => {
-
-        option.classList.toggle(
-            "active",
-            option.dataset.lang === language
-        );
-
-    });
-
-    searchResults.hidden = true;
-
-}
-
-
-/* =========================
-   LANGUAGE MENU
-========================= */
-
-function closeLanguageMenu() {
-
-    languageMenu.classList.remove("show");
-
-    languageButton.setAttribute(
-        "aria-expanded",
-        "false"
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
     );
 
-}
+
+    /* ==========================================
+       BACKGROUND VIDEO
+    ========================================== */
+
+    const video = document.getElementById("heroVideo");
 
 
-languageButton.addEventListener("click", () => {
+    function updateVideo() {
 
-    const isOpen =
-        languageMenu.classList.toggle("show");
+        if (!video) return;
 
-    languageButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-    );
+        video.muted = true;
 
-});
+        video.loop = true;
+
+        video.playsInline = true;
 
 
-languageOptions.forEach(option => {
+        if (reducedMotion.matches) {
 
-    option.addEventListener("click", () => {
+            video.pause();
 
-        changeLanguage(option.dataset.lang);
+        } else {
 
-        closeLanguageMenu();
+            video.play().catch(() => {
 
-        languageButton.focus();
-
-    });
-
-});
-
-
-/* =========================
-   WEBSITE SEARCH
-========================= */
-
-function performSearch() {
-
-    const query =
-        searchInput.value.trim().toLowerCase();
-
-    searchResults.replaceChildren();
-
-    if (query === "") {
-
-        searchResults.hidden = true;
-
-        return;
-
-    }
-
-    const categories =
-        headerNav.querySelectorAll("a");
-
-    let found = false;
-
-
-    categories.forEach(category => {
-
-        const text =
-            category.textContent.trim();
-
-        if (text.toLowerCase().includes(query)) {
-
-            found = true;
-
-            const result =
-                document.createElement("a");
-
-            result.textContent = text;
-
-            result.href =
-                category.getAttribute("href");
-
-            result.addEventListener("click", () => {
-
-                searchResults.hidden = true;
+                console.log("Video autoplay restricted");
 
             });
 
-            searchResults.appendChild(result);
-
         }
 
-    });
-
-
-    // No results
-
-    if (!found) {
-
-        const message =
-            document.createElement("p");
-
-        message.textContent =
-            translations[activeLanguage].noResults;
-
-        searchResults.appendChild(message);
-
     }
 
-    searchResults.hidden = false;
 
-}
+    updateVideo();
 
-
-/* =========================
-   LIVE SEARCH
-========================= */
-
-searchInput.addEventListener(
-    "input",
-    performSearch
-);
-
-
-searchForm.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    performSearch();
-
-});
-
-
-/* =========================
-   MOBILE MENU
-========================= */
-
-mobileMenuButton.addEventListener("click", () => {
-
-    const isOpen =
-        headerNav.classList.toggle("show");
-
-    mobileMenuButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
+    reducedMotion.addEventListener(
+        "change",
+        updateVideo
     );
 
-});
+
+    /* ==========================================
+       MOBILE NAVIGATION
+    ========================================== */
+
+    const menuToggle =
+        document.getElementById("menuToggle");
+
+    const navigation =
+        document.getElementById("navigation");
 
 
-function closeMobileMenu() {
+    function closeMenu() {
 
-    headerNav.classList.remove("show");
+        if (!navigation || !menuToggle) return;
 
-    mobileMenuButton.setAttribute(
-        "aria-expanded",
-        "false"
+        navigation.classList.remove("is-open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "მენიუს გახსნა"
+        );
+
+    }
+
+
+    if (menuToggle && navigation) {
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                navigation.classList.toggle("is-open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "მენიუს დახურვა"
+                    : "მენიუს გახსნა"
+            );
+
+        });
+
+
+        navigation.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        document.addEventListener("click", event => {
+
+            if (
+                !navigation.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth > 1100) {
+
+                closeMenu();
+
+            }
+
+        });
+
+    }
+
+
+    /* ==========================================
+       BACK TO TOP
+    ========================================== */
+
+    const backToTop = document.querySelector(
+        ".footer-back-top"
     );
 
-}
 
+    if (backToTop) {
 
-/* =========================
-   CLOSE OUTSIDE ELEMENTS
-========================= */
+        backToTop.addEventListener("click", event => {
 
-document.addEventListener("click", event => {
+            event.preventDefault();
 
-    if (!event.target.closest(".language-selector")) {
+            window.scrollTo({
 
-        closeLanguageMenu();
+                top: 0,
 
-    }
+                behavior: reducedMotion.matches
+                    ? "auto"
+                    : "smooth"
 
-    if (!event.target.closest(".header-search")) {
+            });
 
-        searchResults.hidden = true;
-
-    }
-
-    if (
-        !event.target.closest(".header-nav") &&
-        !event.target.closest(".mobile-menu-button")
-    ) {
-
-        closeMobileMenu();
+        });
 
     }
+
+
+    /* ==========================================
+       READY
+    ========================================== */
+
+    console.log("NHF Website Ready");
 
 });
-
-
-/* =========================
-   ESCAPE KEY
-========================= */
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-
-        closeLanguageMenu();
-
-        closeMobileMenu();
-
-        searchResults.hidden = true;
-
-    }
-
-});
-
-
-/* =========================
-   LOAD SAVED LANGUAGE
-========================= */
-
-let savedLanguage = "ka";
-
-try {
-
-    savedLanguage =
-        localStorage.getItem("nhfLanguage") || "ka";
-
-} catch (error) {
-
-    console.log("Language storage unavailable");
-
-}
-
-changeLanguage(savedLanguage);
-
-
-/* =========================
-   WEBSITE READY
-========================= */
-
-console.log("NHF website loaded successfully");
